@@ -206,6 +206,63 @@ Executado em **NVIDIA A100-SXM4-80GB** (`PyTorch 2.15.0+cu132`, `CUDA 13.2`) via
 
 ---
 
+## Etapa 6 (PoC 9): Modelo Nativo 1.58-bit (`microsoft/bitnet-b1.58-2B-4T`) em GPU + RTL
+
+Para validar o contraste direto contra a quantização *post-hoc* da Etapa 3, executamos um modelo **pré-treinado nativamente em `{-1, 0, +1}`** na **NVIDIA A100-SXM4-40GB** via Modal e co-simulamos seus pesos reais no nosso RTL ([`gpu_pipeline/poc9_native_bitnet_gpu.py`](gpu_pipeline/poc9_native_bitnet_gpu.py)).
+
+- **Como rodar:** `modal run gpu_pipeline/poc9_native_bitnet_gpu.py`
+- **Status:** `PASS` ([`results/poc9_native_bitnet.log`](results/poc9_native_bitnet.log))
+- **Resultados reais:**
+  - Parâmetros: `2.412.820.480` | VRAM alocada: **4.52 GB**
+  - **PPL WikiText-2 (0 passos de retreino): `27.784`** (vs. `32.387.974,9` zero-shot e `1.694,3` pós-80 passos no `Qwen2.5-3B` convertido *post-hoc*)
+  - Throughput de avaliação: **2.672,6 tok/s**
+  - Co-simulação RTL (`model.layers.0.mlp.gate_proj` $\to$ `ternary_npu_top` no `iverilog`): **Checks PASS: 8/8 | FAIL: 0 (`100% BIT-EXACT MATCH`)**.
+
+---
+
+## Etapa 7 (PoC 10): Acelerador MoE Ternário com Power Gating por Expert
+
+Inspirado em `Qwen4-35B-A3B` / `DeepSeek-V4` + arquiteturas *memory-centric*: implementamos um acelerador MoE de 4 *experts* (`Top-2` ativos via comparador puro, 0 multiplicadores) onde os 2 *experts* inativos são fisicamente isolados via `expert_pwr_en` ([`rtl/moe_ternary_router_top.v`](rtl/moe_ternary_router_top.v), [`pocs/poc10_moe_power_gating.py`](pocs/poc10_moe_power_gating.py)).
+
+- **Como rodar:** `python3 pocs/poc10_moe_power_gating.py`
+- **Status:** `PASS` ([`results/poc10_moe_power_gating.log`](results/poc10_moe_power_gating.log))
+- **Resultados reais:**
+  - Simulação `iverilog` ([`rtl/tb_moe_ternary_router.v`](rtl/tb_moe_ternary_router.v)): **PASS: 100/100 | FAIL: 0**
+  - Síntese `yosys` (`synth_ecp5`): **3.288 LUT4**, **396 Flip-Flops**, **512 CCU2C**, **0 DSPs/multiplicadores** (4.483 células)
+  - Roofline & TCO (`MoE 35B-A3B`, 35B totais / 3.5B ativos por token):
+    - **Batch=1 (`H100 BF16` vs `ASIC MoE-PG LPDDR5X` vs `ASIC MoE-PG CiM`):**
+      - Memória lida/step: `7.000 GB -> 0.875 GB` (**8.0x menos banda**)
+      - Velocidade: `382.9 tok/s -> 914.3 tok/s (LPDDR5X) / 9.142,9 tok/s (CiM)`
+      - Energia: `1.3713 J/tok -> 0.0409 J/tok (LPDDR5X) / 0.0054 J/tok (CiM)` (**254x menos energia**)
+      - Custo: `\$2.1766 -> \$0.1063 (LPDDR5X) / \$0.0182 (CiM)` por 1M tokens (**119.6x mais barato**).
+
+---
+
+## Etapa 8 (PoC 11): Híbrido Linear (`Gated DeltaNet`) + `Diffusion LLM`
+
+Comparamos Atenção Quadrática $O(L^2)$ vs. camada linear recorrente `Gated DeltaNet` (estado $O(1)$, padrão `Qwen3.5`/`Qwen4`) e Decodificação Autoregressiva vs. `Masked Diffusion LLM` ([`pocs/poc11_linear_hybrid_vs_diffusion.py`](pocs/poc11_linear_hybrid_vs_diffusion.py)).
+
+- **Como rodar:** `python3 pocs/poc11_linear_hybrid_vs_diffusion.py`
+- **Status:** `PASS` ([`results/poc11_linear_diffusion.log`](results/poc11_linear_diffusion.log))
+- **Resultados reais:**
+  - Memória de estado em `L=2048`: Atenção Quadrática = **17.408,0 KB** vs. `Gated DeltaNet` = **16,0 KB** constantes (**1.088x redução**)
+  - `Masked Diffusion LLM` (geração condicional paralela): **100.00% de acurácia** em **1 ou 2 passos** (vs. 6 passos sequenciais no AR = **3.0x–6.0x menos leituras de pesos**).
+
+---
+
+## Etapa 9 (PoC 12): *Test-Time Training* (`Titans` / Fast-Weight Memory)
+
+Implementamos um módulo `Titans/TTT` ([`pocs/poc12_titans_ttt_memory.py`](pocs/poc12_titans_ttt_memory.py)) onde o *backbone* lento fica **100% congelado** e uma matriz de memória rápida $M_t$ se adapta online via 1 passo de gradiente por evento de surpresa em um fluxo não-estacionário (3 mudanças bruscas de regime em 360 passos).
+
+- **Como rodar:** `python3 pocs/poc12_titans_ttt_memory.py`
+- **Status:** `PASS` ([`results/poc12_titans_ttt.log`](results/poc12_titans_ttt.log))
+- **Resultados reais:**
+  - Atualizações no backbone lento: **0**
+  - Modelo Estático (sem TTT): **54/360 (15.00%)**
+  - **Titans / TTT (1 passo/token, 83.3 ms total):** **235/360 (65.28%)** (`R0=62.5%`, `R1=65.0%`, `R2=68.3%`) — **+50.28 pontos percentuais** de adaptação online.
+
+---
+
 ## Conclusões Práticas e Próximos Passos para FPGA / ASIC
 
 1. **Validação ponta a ponta comprovada:** É possível sair de um modelo open-weight real (`Qwen/Qwen2.5-3B` em GPU CUDA), comprimir projeções lineares para `{-1, 0, +1}` empacotadas em `2 bits/peso`, e executar o recorte real diretamente em RTL Verilog sem nenhum multiplicador ou divisor com **match 100% bit a bit**.

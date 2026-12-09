@@ -1,0 +1,49 @@
+=== Etapa 7 (PoC 10): Acelerador MoE Ternario com Power Gating ===
+
+[1. Simulacao RTL (iverilog/vvp)]
+=== PoC 10 MoE Ternary RTL Testbench ===
+PASS: 100/100 | FAIL: 0
+STATUS: 100% PASS (Top-2 Power Gating + Bit-Exact MoE)
+rtl/tb_moe_ternary_router.v:125: $finish called at 1016000 (1ps)
+
+[2. Sintese Logica ECP5 (Yosys)]
+=== moe_ternary_router_top ===
+
+   Number of wires:               2573
+   Number of wire bits:          11733
+   Number of public wires:        2573
+   Number of public wire bits:   11733
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4483
+     CCU2C                         512
+     L6MUX21                        38
+     LUT4                         3288
+     PFUMX                         249
+     TRELLIS_FF                    396
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: cce0094a7f, CPU: user 6.98s system 0.08s, MEM: 80.14 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 25% 1x abc (2 sec), 17% 20x opt_expr (1 sec), ...
+
+[3. Roofline & TCO: MoE 35B-A3B (35B totais / 3.5B ativos por token)]
+
+--- Batch = 1 ---
+Arquitetura              | Prec       | MemTot(GB) | Lido/step(GB) |     tok/s |    J/tok |    USD/1M
+--------------------------------------------------------------------------------------------------
+GPU H100 (1x)            | BF16       |      70.00 |         7.000 |     382.9 |   1.3713 |    2.1766
+GPU H100 (1x)            | INT4       |      17.50 |         1.750 |    1531.4 |   0.3428 |    0.5442
+ASIC MoE-PG LPDDR5X      | 2b-Ternary |       8.75 |         0.875 |     914.3 |   0.0409 |    0.1063
+ASIC MoE-PG CiM (3D)     | 2b-Ternary |       8.75 |         0.875 |    9142.9 |   0.0054 |    0.0182
+
+--- Batch = 32 ---
+Arquitetura              | Prec       | MemTot(GB) | Lido/step(GB) |     tok/s |    J/tok |    USD/1M
+--------------------------------------------------------------------------------------------------
+GPU H100 (1x)            | BF16       |      70.00 |        45.500 |    1884.8 |   0.2785 |    0.4421
+GPU H100 (1x)            | INT4       |      17.50 |        11.375 |    7539.3 |   0.0696 |    0.1105
+ASIC MoE-PG LPDDR5X      | 2b-Ternary |       8.75 |         5.688 |    4501.1 |   0.0154 |    0.0216
+ASIC MoE-PG CiM (3D)     | 2b-Ternary |       8.75 |         5.688 |   45011.0 |   0.0021 |    0.0037
+
+STATUS: PASS

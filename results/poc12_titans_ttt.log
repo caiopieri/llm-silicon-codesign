@@ -1,0 +1,8 @@
+=== Etapa 9 (PoC 12): Test-Time Training (Titans / Fast-Weight Memory) ===
+Stream nao-estacionario:   360 passos (3 mudancas bruscas de regime)
+Atualizacoes no backbone:  0 (backbone lento 100% congelado)
+Modelo Estatico (sem TTT): 54/360 (15.00%)
+Titans / TTT (1 passo/tok):235/360 (65.28%) | Tempo: 83.3 ms
+  Acuracia por regime:     R0=62.5%, R1=65.0%, R2=68.3%
+Ganho Titans/TTT vs Estatico: +50.28 pp
+STATUS: PASS

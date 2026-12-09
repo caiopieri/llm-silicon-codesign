@@ -1,0 +1,12 @@
+=== Etapa 6 (PoC 9): Modelo Nativo 1.58-bit -> Verilog RTL ===
+Modelo: microsoft/bitnet-b1.58-2B-4T | GPU: NVIDIA A100-SXM4-40GB
+Params: 2,412,820,480 | VRAM: 4.52 GB
+PPL WikiText-2 (0 passos retreino): 27.784
+Throughput: 2672.6 tok/s
+Geracao: The main advantage of ternary neural network hardware is that it can be implemented using a single chip, which is a significant improvement over the traditional von Neumann architecture. This allows for faster processing speeds and lower power
+Camada RTL: model.layers.0.mlp.gate_proj (dtype=torch.bfloat16)
+Co-Sim RTL:
+=== Co-Simulacao Etapa 4 (Pesos Reais GPU -> Verilog RTL) ===
+Checks PASS: 8/8 | FAIL: 0
+STATUS: 100% BIT-EXACT MATCH (PyTorch == Verilog RTL)
+rtl/tb_cosim_etapa4.v:119: $finish called at 306000 (1ps)

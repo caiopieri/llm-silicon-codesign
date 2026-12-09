@@ -1,0 +1,431 @@
+✓ Initialized. View run at 
+https://modal.com/apps/caioap-etec/main/ap-uDmPp8lI7uqnje7eqFRWa3
+Building image im-nop564129XJErXP3jsIAmV
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install 'accelerate>=1.0.0' 'datasets>=3.0.0' 'numpy>=1.26.0' 'torch>=2.6.0' 'transformers>=4.51.0'
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting accelerate>=1.0.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/accelerate/accelerate-1.16.0-py3-none-any.whl.metadata (19 kB)
+Collecting datasets>=3.0.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/datasets/datasets-5.2.0-py3-none-any.whl.metadata (24 kB)
+Collecting numpy>=1.26.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting torch>=2.6.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/torch/torch-2.15.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (36 kB)
+Collecting transformers>=4.51.0
+  Downloading http://pypi-mirror.modal.local:5555/simple/transformers/transformers-5.27.0-py3-none-any.whl.metadata (27 kB)
+Collecting packaging>=20.0 (from accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting psutil (from accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/psutil/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting pyyaml (from accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting huggingface_hub>=0.21.0 (from accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
+Collecting safetensors>=0.4.3 (from accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/safetensors/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting filelock (from datasets>=3.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/filelock/filelock-4.4.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting pyarrow>=24.0.0 (from datasets>=3.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyarrow/pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting dill<0.4.2,>=0.3.0 (from datasets>=3.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/dill/dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Collecting pandas (from datasets>=3.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting tqdm>=4.66.3 (from datasets>=3.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting xxhash (from datasets>=3.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/xxhash/xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting multiprocess<0.70.20 (from datasets>=3.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/multiprocess/multiprocess-0.70.19-py311-none-any.whl.metadata (7.5 kB)
+Collecting fsspec<=2026.9.0,>=2023.1.0 (from datasets>=3.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub>=0.21.0->accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/click/click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface_hub>=0.21.0->accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface_hub>=0.21.0->accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/httpx2/httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+Collecting typing-extensions>=4.1.0 (from huggingface_hub>=0.21.0->accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub>=0.21.0->accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/anyio/anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.18.1 (from httpx2<3,>=2.0.0->huggingface_hub>=0.21.0->accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/httpcore2/httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface_hub>=0.21.0->accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub>=0.21.0->accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/truststore/truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface_hub>=0.21.0->accelerate>=1.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/h11/h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting setuptools>=77.0.3 (from torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/setuptools/setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/sympy/sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/networkx/networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/jinja2/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting cuda-toolkit==13.2.2 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/cuda-toolkit/cuda_toolkit-13.2.2-py2.py3-none-any.whl.metadata (20 kB)
+Collecting cuda-bindings<14,>=13.0.3 (from torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/cuda-bindings/cuda_bindings-13.5.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+Collecting nvidia-cudnn-cu13==9.26.0.51 (from torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cudnn-cu13/nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cusparselt-cu13==0.8.1 (from torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusparselt-cu13/nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl.metadata (12 kB)
+Collecting nvidia-nccl-cu13==2.30.7 (from torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nccl-cu13/nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl.metadata (2.1 kB)
+Collecting nvidia-nvshmem-cu13==3.7.2 (from torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvshmem-cu13/nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.2 kB)
+Collecting triton~=3.9.0 (from torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/triton/triton-3.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (978 bytes)
+Collecting nvidia-cublas==13.4.1.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cublas/nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-nvrtc==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-nvrtc/nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-runtime==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-runtime/nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cufft==12.2.0.57.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cufft/nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvjitlink<14,>=13.2.86 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvjitlink/nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (968 bytes)
+Collecting nvidia-cufile==1.17.1.22.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cufile/nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-cupti==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-cupti/nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusolver==12.2.0.11.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusolver/nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cusparse==12.7.10.12.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusparse/nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvtx/nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cuda-cccl (from nvidia-nvshmem-cu13==3.7.2->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-cccl/nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting cuda-pathfinder>=1.4.2 (from cuda-bindings<14,>=13.0.3->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/cuda-pathfinder/cuda_pathfinder-1.9.1-py3-none-any.whl.metadata (1.9 kB)
+Collecting regex>=2025.10.22 (from transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/regex/regex-2026.12.8-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+Collecting tokenizers<0.24.0,>=0.23.1 (from transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tokenizers/tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.8 kB)
+Collecting typer (from transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/typer/typer-0.29.3-py3-none-any.whl.metadata (16 kB)
+Collecting kernels<0.20,>=0.19.1 (from transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/kernels/kernels-0.19.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.2 kB)
+Collecting tomlkit>=0.13.3 (from kernels<0.20,>=0.19.1->transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tomlkit/tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/mpmath/mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch>=2.6.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/markupsafe/markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting python-dateutil>=2.9.0 (from pandas->datasets>=3.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/python-dateutil/python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas->datasets>=3.0.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/tzdata/tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting pydantic>=2.5.3 (from typer->transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pydantic/pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting shellingham>=1.3.0 (from typer->transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/shellingham/shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting rich>=13.8.0 (from typer->transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/rich/rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting annotated-doc>=0.0.2 (from typer->transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/annotated-doc/annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.5.3->typer->transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/annotated-types/annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.5.3->typer->transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pydantic-core/pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic>=2.5.3->typer->transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/typing-inspection/typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer->transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/markdown-it-py/markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich>=13.8.0->typer->transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pygments/pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers>=4.51.0)
+  Downloading http://pypi-mirror.modal.local:5555/simple/mdurl/mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/accelerate/accelerate-1.16.0-py3-none-any.whl (389 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/datasets/datasets-5.2.0-py3-none-any.whl (608 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 608.3/608.3 kB 862.4 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/dill/dill-0.4.1-py3-none-any.whl (120 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 452.8 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/click/click-8.5.1-py3-none-any.whl (126 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 1.2 GB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/httpx2/httpx2-2.18.1-py3-none-any.whl (99 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/httpcore2/httpcore2-2.18.1-py3-none-any.whl (87 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/multiprocess/multiprocess-0.70.19-py311-none-any.whl (144 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 820.7 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/torch/torch-2.15.0-cp311-cp311-manylinux_2_28_x86_64.whl (539.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 539.1/539.1 MB 818.2 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/cuda-toolkit/cuda_toolkit-13.2.2-py2.py3-none-any.whl (2.6 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cudnn-cu13/nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl (519.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 519.2/519.2 MB 865.3 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusparselt-cu13/nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl (170.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.1/170.1 MB 892.7 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nccl-cu13/nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl (216.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 216.0/216.0 MB 894.0 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvshmem-cu13/nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (135.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.4/135.4 MB 926.2 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/cuda-bindings/cuda_bindings-13.5.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (8.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 657.3 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cublas/nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_x86_64.whl (404.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 404.9/404.9 MB 965.7 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-cupti/nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 765.3 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-nvrtc/nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.0/47.0 MB 860.9 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-runtime/nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 495.4 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cufft/nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.3/218.3 MB 893.4 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cufile/nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 588.2 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusolver/nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl (227.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 227.9/227.9 MB 854.1 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cusparse/nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (151.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 151.0/151.0 MB 839.6 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvjitlink/nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.3/47.3 MB 789.0 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-nvtx/nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (153 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/triton/triton-3.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (285.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 285.8/285.8 MB 877.4 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/transformers/transformers-5.27.0-py3-none-any.whl (14.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 740.7 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/kernels/kernels-0.19.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 569.8 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/tokenizers/tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 870.5 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/anyio/anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/cuda-pathfinder/cuda_pathfinder-1.9.1-py3-none-any.whl (63 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/filelock/filelock-4.4.1-py3-none-any.whl (245 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/h11/h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.21-py3-none-any.whl (69 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/networkx/networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 750.9 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl (140 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pyarrow/pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 893.3 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 778.3 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/regex/regex-2026.12.8-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (815 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 815.2/815.2 kB 708.5 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/safetensors/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/setuptools/setuptools-84.2.1-py3-none-any.whl (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 1.1 GB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/sympy/sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 652.6 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/mpmath/mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 634.5 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/tomlkit/tomlkit-0.15.3-py3-none-any.whl (55 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/truststore/truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/jinja2/jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/markupsafe/markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/nvidia-cuda-cccl/nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 623.3 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 815.0 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/python-dateutil/python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/psutil/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/typer/typer-0.29.3-py3-none-any.whl (121 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/annotated-doc/annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pydantic/pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pydantic-core/pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 556.8 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/annotated-types/annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/rich/rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pygments/pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 1.0 GB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/markdown-it-py/markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/mdurl/mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/shellingham/shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/typing-inspection/typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tzdata/tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/xxhash/xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (471 kB)
+Installing collected packages: nvidia-nvjitlink, nvidia-cusparselt-cu13, mpmath, cuda-toolkit, xxhash, tzdata, typing-extensions, truststore, triton, tqdm, tomlkit, sympy, shellingham, setuptools, safetensors, regex, pyyaml, pygments, pyarrow, psutil, packaging, nvidia-nvtx, nvidia-nccl-cu13, nvidia-cusparse, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, mdurl, MarkupSafe, idna, hf-xet, h11, fsspec, filelock, dill, cuda-pathfinder, click, annotated-types, annotated-doc, typing-inspection, python-dateutil, pydantic-core, nvidia-nvshmem-cu13, nvidia-cublas, multiprocess, markdown-it-py, jinja2, httpcore2, cuda-bindings, anyio, rich, pydantic, pandas, nvidia-cusolver, nvidia-cudnn-cu13, httpx2, typer, huggingface_hub, torch, tokenizers, kernels, datasets, transformers, accelerate
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 65.5.1
+    Uninstalling setuptools-65.5.1:
+      Successfully uninstalled setuptools-65.5.1
+
+Successfully installed MarkupSafe-3.0.4 accelerate-1.16.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 cuda-bindings-13.5.1 cuda-pathfinder-1.9.1 cuda-toolkit-13.2.2 datasets-5.2.0 dill-0.4.1 filelock-4.4.1 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface_hub-2.6.0 idna-3.21 jinja2-3.1.6 kernels-0.19.1 markdown-it-py-4.3.0 mdurl-0.1.2 mpmath-1.3.0 multiprocess-0.70.19 networkx-3.6.1 numpy-2.4.6 nvidia-cublas-13.4.1.3 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.26.0.51 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1 nvidia-nccl-cu13-2.30.7 nvidia-nvjitlink-13.5.79 nvidia-nvshmem-cu13-3.7.2 nvidia-nvtx-13.2.86 packaging-26.4 pandas-3.1.2 psutil-7.2.2 pyarrow-26.0.1 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 python-dateutil-4.0.0 pyyaml-6.0.4 regex-2026.12.8 rich-15.0.0 safetensors-0.8.0 setuptools-84.2.1 shellingham-1.5.4 sympy-1.14.0 tokenizers-0.23.3 tomlkit-0.15.3 torch-2.15.0 tqdm-4.70.1 transformers-5.27.0 triton-3.9.0 truststore-0.10.5 typer-0.29.3 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 xxhash-4.1.0
+
+[notice] A new release of pip is available: 25.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 5.75s
+
+Built image im-nop564129XJErXP3jsIAmV in 67.86s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/antigravity/llm-silicon-codesign/gpu_pipeline/poc9_native_bitnet_gpu.p
+│   y
+└── ✓ Created Function run_native_bitnet.
+=== Etapa 6 (PoC 9): Modelo Nativo 1.58-bit (microsoft/bitnet-b1.58-2B-4T) ===
+GPU: NVIDIA A100-SXM4-40GB | PyTorch: 2.15.0+cu132 | CUDA: 13.2
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] You have loaded a BitNet model on CPU and have a CUDA device available, make sure to set your model on a GPU device in order to run your model.
+
+[1ALoading weights:   0%|          | 0/542 [00:00<?, ?it/s]/usr/local/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+[1ALoading weights:   1%|          | 3/542 [00:19<58:18,  6.49s/it]
+[1ALoading weights:   1%|          | 6/542 [00:21<27:15,  3.05s/it]
+[1ALoading weights:   1%|▏         | 8/542 [00:21<17:42,  1.99s/it]
+[1ALoading weights:   3%|▎         | 16/542 [00:21<05:50,  1.50it/s]
+[1ALoading weights:   4%|▍         | 21/542 [00:21<03:44,  2.32it/s]
+[1ALoading weights:   4%|▍         | 24/542 [00:22<02:56,  2.93it/s]
+[1ALoading weights:   5%|▍         | 27/542 [00:22<02:18,  3.71it/s]
+[1ALoading weights:   6%|▋         | 34/542 [00:22<01:19,  6.40it/s]
+[1ALoading weights:   7%|▋         | 39/542 [00:22<01:00,  8.36it/s]
+[1ALoading weights:   8%|▊         | 42/542 [00:22<00:53,  9.31it/s]
+[1ALoading weights:   8%|▊         | 45/542 [00:23<00:48, 10.33it/s]
+[1ALoading weights:  10%|▉         | 52/542 [00:23<00:31, 15.57it/s]
+[1ALoading weights:  11%|█         | 57/542 [00:23<00:27, 17.52it/s]
+[1ALoading weights:  11%|█         | 60/542 [00:23<00:28, 17.21it/s]
+[1ALoading weights:  12%|█▏        | 63/542 [00:23<00:28, 16.89it/s]
+[1ALoading weights:  13%|█▎        | 70/542 [00:23<00:20, 23.05it/s]
+[1ALoading weights:  14%|█▍        | 75/542 [00:24<00:20, 23.31it/s]
+[1ALoading weights:  14%|█▍        | 78/542 [00:24<00:22, 21.06it/s]
+[1ALoading weights:  15%|█▍        | 81/542 [00:24<00:23, 19.36it/s]
+[1ALoading weights:  16%|█▌        | 88/542 [00:24<00:17, 25.48it/s]
+[1ALoading weights:  17%|█▋        | 93/542 [00:24<00:17, 25.05it/s]
+[1ALoading weights:  18%|█▊        | 96/542 [00:25<00:19, 22.39it/s]
+[1ALoading weights:  18%|█▊        | 99/542 [00:25<00:21, 20.29it/s]
+[1ALoading weights:  20%|█▉        | 106/542 [00:25<00:16, 26.34it/s]
+[1ALoading weights:  20%|██        | 111/542 [00:25<00:16, 25.42it/s]
+[1ALoading weights:  21%|██        | 114/542 [00:25<00:19, 22.22it/s]
+[1ALoading weights:  22%|██▏       | 117/542 [00:26<00:21, 20.14it/s]
+[1ALoading weights:  23%|██▎       | 124/542 [00:26<00:15, 26.16it/s]
+[1ALoading weights:  24%|██▍       | 129/542 [00:26<00:16, 25.51it/s]
+[1ALoading weights:  24%|██▍       | 132/542 [00:26<00:18, 22.72it/s]
+[1ALoading weights:  25%|██▍       | 135/542 [00:26<00:19, 20.62it/s]
+[1ALoading weights:  26%|██▌       | 142/542 [00:27<00:14, 26.76it/s]
+[1ALoading weights:  27%|██▋       | 147/542 [00:27<00:15, 25.94it/s]
+[1ALoading weights:  28%|██▊       | 150/542 [00:27<00:17, 23.00it/s]
+[1ALoading weights:  28%|██▊       | 153/542 [00:27<00:18, 20.87it/s]
+[1ALoading weights:  30%|██▉       | 160/542 [00:27<00:14, 26.85it/s]
+[1ALoading weights:  30%|███       | 165/542 [00:27<00:14, 25.67it/s]
+[1ALoading weights:  31%|███       | 168/542 [00:28<00:16, 22.42it/s]
+[1ALoading weights:  32%|███▏      | 171/542 [00:28<00:18, 20.23it/s]
+[1ALoading weights:  33%|███▎      | 178/542 [00:28<00:13, 26.06it/s]
+[1ALoading weights:  34%|███▍      | 183/542 [00:28<00:14, 25.12it/s]
+[1ALoading weights:  34%|███▍      | 186/542 [00:28<00:16, 22.09it/s]
+[1ALoading weights:  35%|███▍      | 189/542 [00:29<00:17, 20.02it/s]
+[1ALoading weights:  36%|███▌      | 196/542 [00:29<00:13, 25.71it/s]
+[1ALoading weights:  37%|███▋      | 201/542 [00:29<00:13, 24.63it/s]
+[1ALoading weights:  38%|███▊      | 204/542 [00:29<00:15, 21.78it/s]
+[1ALoading weights:  38%|███▊      | 207/542 [00:29<00:16, 19.78it/s]
+[1ALoading weights:  39%|███▉      | 214/542 [00:30<00:12, 25.69it/s]
+[1ALoading weights:  40%|████      | 219/542 [00:30<00:12, 25.02it/s]
+[1ALoading weights:  41%|████      | 222/542 [00:30<00:14, 22.10it/s]
+[1ALoading weights:  42%|████▏     | 225/542 [00:30<00:15, 20.17it/s]
+[1ALoading weights:  43%|████▎     | 232/542 [00:30<00:11, 25.98it/s]
+[1ALoading weights:  44%|████▎     | 237/542 [00:31<00:12, 25.24it/s]
+[1ALoading weights:  44%|████▍     | 240/542 [00:31<00:13, 22.04it/s]
+[1ALoading weights:  45%|████▍     | 243/542 [00:31<00:15, 19.90it/s]
+[1ALoading weights:  46%|████▌     | 250/542 [00:31<00:11, 26.04it/s]
+[1ALoading weights:  47%|████▋     | 255/542 [00:31<00:11, 25.41it/s]
+[1ALoading weights:  48%|████▊     | 258/542 [00:32<00:12, 22.60it/s]
+[1ALoading weights:  48%|████▊     | 261/542 [00:32<00:13, 20.58it/s]
+[1ALoading weights:  49%|████▉     | 268/542 [00:32<00:10, 26.75it/s]
+[1ALoading weights:  50%|█████     | 273/542 [00:32<00:10, 25.89it/s]
+[1ALoading weights:  51%|█████     | 276/542 [00:32<00:11, 22.74it/s]
+[1ALoading weights:  51%|█████▏    | 279/542 [00:32<00:12, 20.60it/s]
+[1ALoading weights:  53%|█████▎    | 286/542 [00:33<00:09, 26.40it/s]
+[1ALoading weights:  54%|█████▎    | 291/542 [00:33<00:10, 24.96it/s]
+[1ALoading weights:  54%|█████▍    | 294/542 [00:33<00:11, 22.22it/s]
+[1ALoading weights:  55%|█████▍    | 297/542 [00:33<00:12, 20.33it/s]
+[1ALoading weights:  56%|█████▌    | 304/542 [00:33<00:09, 26.42it/s]
+[1ALoading weights:  57%|█████▋    | 309/542 [00:34<00:09, 25.44it/s]
+[1ALoading weights:  58%|█████▊    | 312/542 [00:34<00:10, 22.61it/s]
+[1ALoading weights:  58%|█████▊    | 315/542 [00:34<00:10, 20.64it/s]
+[1ALoading weights:  59%|█████▉    | 322/542 [00:34<00:08, 26.49it/s]
+[1ALoading weights:  60%|██████    | 327/542 [00:34<00:08, 25.17it/s]
+[1ALoading weights:  61%|██████    | 330/542 [00:35<00:09, 21.88it/s]
+[1ALoading weights:  61%|██████▏   | 333/542 [00:35<00:10, 19.79it/s]
+[1ALoading weights:  63%|██████▎   | 340/542 [00:35<00:07, 25.77it/s]
+[1ALoading weights:  64%|██████▎   | 345/542 [00:35<00:07, 24.94it/s]
+[1ALoading weights:  64%|██████▍   | 348/542 [00:35<00:08, 21.95it/s]
+[1ALoading weights:  65%|██████▍   | 351/542 [00:36<00:09, 20.10it/s]
+[1ALoading weights:  66%|██████▌   | 358/542 [00:36<00:07, 26.25it/s]
+[1ALoading weights:  67%|██████▋   | 363/542 [00:36<00:07, 25.39it/s]
+[1ALoading weights:  68%|██████▊   | 366/542 [00:36<00:07, 22.38it/s]
+[1ALoading weights:  68%|██████▊   | 369/542 [00:36<00:08, 20.25it/s]
+[1ALoading weights:  69%|██████▉   | 376/542 [00:36<00:06, 26.26it/s]
+[1ALoading weights:  70%|███████   | 381/542 [00:37<00:06, 25.23it/s]
+[1ALoading weights:  71%|███████   | 384/542 [00:37<00:07, 22.40it/s]
+[1ALoading weights:  71%|███████▏  | 387/542 [00:37<00:07, 20.30it/s]
+[1ALoading weights:  73%|███████▎  | 394/542 [00:37<00:05, 26.24it/s]
+[1ALoading weights:  74%|███████▎  | 399/542 [00:37<00:05, 25.42it/s]
+[1ALoading weights:  74%|███████▍  | 402/542 [00:38<00:06, 22.39it/s]
+[1ALoading weights:  75%|███████▍  | 405/542 [00:38<00:06, 20.16it/s]
+[1ALoading weights:  76%|███████▌  | 412/542 [00:38<00:05, 25.70it/s]
+[1ALoading weights:  77%|███████▋  | 417/542 [00:38<00:05, 24.89it/s]
+[1ALoading weights:  77%|███████▋  | 420/542 [00:38<00:05, 21.77it/s]
+[1ALoading weights:  78%|███████▊  | 423/542 [00:39<00:05, 20.13it/s]
+[1ALoading weights:  79%|███████▉  | 430/542 [00:39<00:04, 26.27it/s]
+[1ALoading weights:  80%|████████  | 435/542 [00:39<00:04, 25.29it/s]
+[1ALoading weights:  81%|████████  | 438/542 [00:39<00:04, 22.53it/s]
+[1ALoading weights:  81%|████████▏ | 441/542 [00:39<00:04, 20.51it/s]
+[1ALoading weights:  83%|████████▎ | 448/542 [00:40<00:03, 26.56it/s]
+[1ALoading weights:  84%|████████▎ | 453/542 [00:40<00:03, 25.55it/s]
+[1ALoading weights:  84%|████████▍ | 456/542 [00:40<00:03, 22.65it/s]
+[1ALoading weights:  85%|████████▍ | 459/542 [00:40<00:04, 20.46it/s]
+[1ALoading weights:  86%|████████▌ | 466/542 [00:40<00:02, 26.58it/s]
+[1ALoading weights:  87%|████████▋ | 471/542 [00:41<00:02, 25.65it/s]
+[1ALoading weights:  87%|████████▋ | 474/542 [00:41<00:03, 22.62it/s]
+[1ALoading weights:  88%|████████▊ | 477/542 [00:41<00:03, 20.38it/s]
+[1ALoading weights:  89%|████████▉ | 484/542 [00:41<00:02, 26.51it/s]
+[1ALoading weights:  90%|█████████ | 489/542 [00:41<00:02, 25.76it/s]
+[1ALoading weights:  91%|█████████ | 492/542 [00:41<00:02, 22.83it/s]
+[1ALoading weights:  91%|█████████▏| 495/542 [00:42<00:02, 20.25it/s]
+[1ALoading weights:  93%|█████████▎| 502/542 [00:42<00:01, 26.44it/s]
+[1ALoading weights:  94%|█████████▎| 507/542 [00:42<00:01, 25.37it/s]
+[1ALoading weights:  94%|█████████▍| 510/542 [00:42<00:01, 22.35it/s]
+[1ALoading weights:  95%|█████████▍| 513/542 [00:42<00:01, 20.42it/s]
+[1ALoading weights:  96%|█████████▌| 520/542 [00:43<00:00, 26.41it/s]
+[1ALoading weights:  97%|█████████▋| 525/542 [00:43<00:00, 25.47it/s]
+[1ALoading weights:  97%|█████████▋| 528/542 [00:43<00:00, 22.59it/s]
+[1ALoading weights:  98%|█████████▊| 531/542 [00:43<00:00, 20.29it/s]
+[1ALoading weights:  99%|█████████▉| 538/542 [00:43<00:00, 26.50it/s]Loading weights: 100%|██████████| 542/542 [00:43<00:00, 12.35it/s]
+Carregado em 59.3s | Params: 2,412,820,480 | VRAM alocada: 4.52 GB
+
+[1AGenerating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]
+[1AGenerating test split: 100%|██████████| 4358/4358 [00:00<00:00, 369918.38 examples/s]
+
+[1AGenerating train split:   0%|          | 0/36718 [00:00<?, ? examples/s]
+[1AGenerating train split: 100%|██████████| 36718/36718 [00:00<00:00, 843113.34 examples/s]
+
+[1AGenerating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 3760/3760 [00:00<00:00, 556281.59 examples/s]
+PPL Nativo 1.58-bit (WikiText-2, 0 passos de retreino): 27.784
+Throughput avaliacao: 2672.6 tok/s (6120 tokens em 2.29s)
+[transformers] Both `max_new_tokens` (=32) and `max_length`(=4096) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Amostra de geracao: 'The main advantage of ternary neural network hardware is that it can be implemented using a single chip, which is a significant improvement over the traditional von Neumann architecture. This allows for faster processing speeds and lower power'
+=== Etapa 6 (PoC 9): Modelo Nativo 1.58-bit -> Verilog RTL ===
+Modelo: microsoft/bitnet-b1.58-2B-4T | GPU: NVIDIA A100-SXM4-40GB
+Params: 2,412,820,480 | VRAM: 4.52 GB
+PPL WikiText-2 (0 passos retreino): 27.784
+Throughput: 2672.6 tok/s
+Geracao: The main advantage of ternary neural network hardware is that it can be implemented using a single chip, which is a significant improvement over the traditional von Neumann architecture. This allows for faster processing speeds and lower power
+Camada RTL: model.layers.0.mlp.gate_proj (dtype=torch.bfloat16)
+Co-Sim RTL:
+=== Co-Simulacao Etapa 4 (Pesos Reais GPU -> Verilog RTL) ===
+Checks PASS: 8/8 | FAIL: 0
+STATUS: 100% BIT-EXACT MATCH (PyTorch == Verilog RTL)
+rtl/tb_cosim_etapa4.v:119: $finish called at 306000 (1ps)
+
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-09T23:04:53+0000 Detected 1 background thread(s) [ThreadPoolExecutor-2_0] still running after container exit. This will prevent runner shutdown for up to 30 seconds.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/caioap-etec/main/ap-uDmPp8lI7uqnje7eqFRWa3

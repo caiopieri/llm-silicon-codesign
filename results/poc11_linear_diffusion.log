@@ -1,0 +1,15 @@
+=== Etapa 8 (PoC 11): Hibrido Linear (Gated DeltaNet) + Diffusion LLM ===
+[Parte A: Atencao Quadratica O(L^2) vs. Gated DeltaNet Linear O(L) / Estado O(1)]
+ Seq L | Attn Lat(ms) | Attn Mem(KB) | Delta Lat(ms) | Delta Estado(KB)
+----------------------------------------------------------------------
+   128 |         2.99 |        128.0 |         10.27 |             16.0
+   512 |         4.22 |       1280.0 |         37.82 |             16.0
+  1024 |        16.49 |       4608.0 |         78.12 |             16.0
+  2048 |        50.75 |      17408.0 |        150.42 |             16.0
+Reducao de memoria de estado em L=2048: 1088x (16.4 MB -> 16.0 KB)
+
+[Parte B: Decodificacao Autoregressiva vs. Diffusion LLM (geracao de 8 tokens)]
+  AR tradicional:     6 leituras sequenciais de pesos (1 tok/passo)
+  Diffusion 1-passo:  1 leitura de pesos  -> Acuracia = 100.00%
+  Diffusion 2-passos: 2 leituras de pesos -> Acuracia = 100.00% (3.0x menos leituras de HBM/LPDDR)
+STATUS: PASS
