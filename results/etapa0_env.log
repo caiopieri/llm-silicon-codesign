@@ -1,0 +1,20 @@
+=== Etapa 0: Diagnostico do Ambiente Local (DevBox CPU/RTL) ===
+Linux devbox 6.18.65 #1-DevBox SMP PREEMPT_DYNAMIC @1795419406 x86_64 x86_64 x86_64 GNU/Linux
+CPU cores: 2
+Architecture:                            x86_64
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Model name:                              Intel(R) Xeon(R) CPU @ 2.30GHz
+NUMA node0 CPU(s):                       0,1
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       593Mi       5.9Gi       2.7Mi       1.6Gi       7.2Gi
+Swap:          8.0Gi          0B       8.0Gi
+Python 3.12.16
+torch: 2.15.0+cpu | numpy: 2.5.5 | modal: 1.7.0
+Icarus Verilog version 12.0 (stable) ()
+Yosys 0.33 (git sha1 2584903a060)
+
+=== Ambiente GPU Remoto (Modal CUDA) ===
+├── ✓ Uploaded 
+│   /home/antigravity/llm-silicon-codesign/gpu_pipeline/run_gpu_validation.py
+└── ✓ Created Function run_on_gpu.

@@ -1,0 +1,6 @@
+=== RTL Testbench Summary ===
+PASS: 203 | FAIL: 0
+STATUS: 100% PASS
+rtl/tb_ternary_npu.v:182: $finish called at 4056000 (1ps)
+PoC 1 Compiled Router MLP RTL: PASS=5 FAIL=0
+rtl/tb_compiled_router_mlp.v:54: $finish called at 25000 (1ps)

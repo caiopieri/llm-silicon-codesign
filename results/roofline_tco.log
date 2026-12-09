@@ -1,0 +1,26 @@
+=== Etapa 2.3: Simulador Fisico Roofline & TCO (Modelo 30B) ===
+
+--- Batch = 1 ---
+Arquitetura                | Prec       | Mem(GB) | Regime       |     tok/s |    J/tok | USD/1M tok
+----------------------------------------------------------------------------------------------------
+GPU H100 SXM (1x)          | BF16       |   60.00 | Memory-Bound |      41.9 |   12.036 |    19.9007
+GPU H100 SXM (1x)          | FP8        |   30.00 | Memory-Bound |      83.7 |    6.018 |     9.9504
+GPU H100 SXM (1x)          | INT4       |   15.00 | Memory-Bound |     156.3 |    3.224 |     5.3307
+ASIC Ternario LPDDR5X      | 2b-Ternary |    7.50 | Memory-Bound |     113.3 |    0.572 |     0.8579
+ASIC Ternario CiM (3D)     | 2b-Ternary |    7.50 | Memory-Bound |    1133.3 |    0.076 |     0.1471
+
+--- Batch = 32 ---
+Arquitetura                | Prec       | Mem(GB) | Regime       |     tok/s |    J/tok | USD/1M tok
+----------------------------------------------------------------------------------------------------
+GPU H100 SXM (1x)          | BF16       |   60.00 | Memory-Bound |    1339.6 |    0.376 |     0.6221
+GPU H100 SXM (1x)          | FP8        |   30.00 | Memory-Bound |    2678.6 |    0.188 |     0.3111
+GPU H100 SXM (1x)          | INT4       |   15.00 | Memory-Bound |    4997.3 |    0.101 |     0.1668
+ASIC Ternario LPDDR5X      | 2b-Ternary |    7.50 | Memory-Bound |    3618.9 |    0.018 |     0.0269
+ASIC Ternario CiM (3D)     | 2b-Ternary |    7.50 | Compute-Bound |   34000.0 |    0.003 |     0.0049
+
+--- Ganhos Diretos vs. GPU H100 BF16 ---
+Memoria 30B:      BF16 = 60.0 GB -> Ternario = 7.5 GB (8.0x menor)
+Batch=1 (LPDDR5X): Energia 21.0x menor | Custo 23.2x menor
+Batch=1 (CiM):     Speedup 27.1x | Energia 157.9x menor | Custo 135.3x menor
+Batch=32 (CiM):    Speedup 25.4x | Energia 112.2x menor | Custo 126.9x menor
+STATUS: PASS

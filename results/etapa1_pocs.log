@@ -1,0 +1,105 @@
+>>> Running pocs/poc1_deterministic_compiler.py
+=== PoC 1: Compilador Deterministico (Codigo -> Pesos -> Verilog RTL) ===
+Passos de treino:          0
+Tempo de compilacao:       11.5395 ms
+Sequencias testadas:       2000
+Distribuicao (DROP/FAST/STD): {0: 796, 1: 614, 2: 590}
+Acuracia:                  2000/2000 (100.00%)
+Tempo de inferencia (CPU): 592.67 ms (0.2963 ms/seq)
+Pesos ternarios W1:        (32, 9), nao-zeros = 16/288
+Pesos ternarios W2:        (9, 3), nao-zeros = 9/27
+Multiplicadores no RTL:    0 (constant folding)
+Verilog exportado em:      rtl/compiled_router_mlp.v
+STATUS: PASS
+
+>>> Running pocs/poc2_ternary_lut_tmac.py
+=== PoC 2: Motor Ternario {-1, 0, +1} + LUT (BitNet / T-MAC) ===
+Camada testada:            512x512 (262,144 pesos)
+Erro max Add/Sub/Skip:     0 (bit-exact: True)
+Erro max LUT 4-trit/byte:  0 (bit-exact: True)
+Memoria FP32:              1,048,576 bytes (1024.0 KB)
+Memoria 4 trits/byte:      65,536 bytes (64.0 KB) -> 16.00x reducao
+Memoria 5 trits/byte:      52,736 bytes (51.5 KB) -> 19.88x reducao
+Latencia CPU FP32 BLAS:    0.040 ms
+Latencia CPU Add/Sub/Skip: 7.804 ms (loop Python puro)
+Latencia CPU LUT 4-trit:   0.563 ms (NumPy gather)
+Energia est. FP32 (45nm):  1205.86 nJ/camada (262,144 muls)
+Energia est. T-MAC LUT:    16.64 nJ/camada (0 muls) -> 72.5x menos energia
+STATUS: PASS
+
+>>> Running pocs/poc3_hypernet_svd_surgery.py
+=== PoC 3: Micro-Hypernetwork + Cirurgia Algebrica (Task Arithmetic & SVD) ===
+[Parte 1: Sintese LoRA 1-Forward-Pass vs SGD Tradicional]
+  Hypernetwork (1 forward, 0 grad): MSE = 0.017238 | Tempo = 0.684 ms
+  SGD Tradicional (200 passos):    MSE = 0.000119 | Tempo = 114.186 ms
+  Speedup na adaptacao:             166.9x
+
+[Parte 2: Task Arithmetic & Ablacao Ortogonal via SVD]
+  Base W0:                 MSE(A)=3.360868, MSE(B)=2.771963
+  Fusao (W0+tA+tB):        MSE(A)=0.000000, MSE(B)=0.000000
+  Negacao (Fusao - tA):    MSE(A)=3.360868, MSE(B)=0.000000
+  Ablacao SVD (8 SVs zerados): MSE(A)=3.360868, MSE(B)=0.000000
+STATUS: PASS
+
+>>> Running pocs/poc4_evolutionary_merging.py
+=== PoC 4: Evolutionary Model Merging (0 Gradientes) ===
+Base W0:                 Acc(A)=9.3%, Acc(B)=35.7%, Conjunta=22.5%
+Especialista A (pai):    Acc(A)=79.3%, Acc(B)=6.0%, Conjunta=42.6%
+Especialista B (pai):    Acc(A)=6.8%, Acc(B)=79.8%, Conjunta=43.3%
+Media Ingenua (0.5/0.5): Acc(A)=44.2%, Acc(B)=39.5%, Conjunta=41.9%
+Evolutivo (0 grad, 400 fwd): Acc(A)=74.3%, Acc(B)=17.7%, Conjunta=46.0%
+Tempo de evolucao:       1084.1 ms
+Alphas evoluidos:        [0.724, 0.511, 0.584, 0.772, 0.582]
+Betas evoluidos:         [0.375, 0.0, 0.756, 0.833, 0.0]
+STATUS: PASS
+
+>>> Running pocs/poc5_knn_lm_memory.py
+=== PoC 5: Cerebro Pequeno + Memoria Externa (kNN-LM) ===
+Atualizacoes de peso:      0 (modelo 100% congelado)
+Fatos ineditos no banco:   100 (200 vetores-chave)
+Consulta exata:            LM puro = 0.0% | kNN-LM = 98.0%
+Consulta com parafrase:    LM puro = 0.0% | kNN-LM = 85.0%
+Parafrase + ruido (0.04):  LM puro = 0.0% | kNN-LM = 73.0%
+Tempo de avaliacao:        10.57 ms
+STATUS: PASS
+
+>>> Running pocs/poc6_structural_pruning_distill.py
+=== PoC 6: Poda Estrutural + Destilacao Curta ===
+Similaridade Cosseno Entrada/Saida por Bloco:
+  Bloco 0: cos = 0.86076 [MANTIDO]
+  Bloco 1: cos = 0.94816 [MANTIDO]
+  Bloco 2: cos = 0.99300 [PODADO]
+  Bloco 3: cos = 0.99398 [PODADO]
+  Bloco 4: cos = 0.99549 [PODADO]
+  Bloco 5: cos = 0.98967 [MANTIDO]
+Parametros Professor (6 blocos): 102,214
+Parametros Aluno (3 blocos):     52,102 (-49.0%)
+Acuracia Professor:              100.00%
+Acuracia Podado Zero-Shot:       100.00%
+Acuracia Podado Pos-Destilacao:  100.00% (60 passos, 847.7 ms)
+STATUS: PASS
+
+>>> Running pocs/poc7_test_time_compute_verifier.py
+=== PoC 7: Test-Time Compute + Verificador Deterministico ===
+Gerador compacto:          5,065 parametros
+Problemas de teste:        400
+  pass@1 (greedy):       50.50%
+  Best-of-4       :       70.25%
+  Best-of-8       :       86.25%
+  Best-of-16      :       96.00%
+  Best-of-32      :       99.50%
+Ganho pass@1 -> Best-of-32: +49.00 pp
+Tempo total de verificacao: 46.9 ms
+STATUS: PASS
+
+>>> Running pocs/poc8_path1b_vs_path2a_ternary.py
+=== PoC 8: Caminho 1B (Poda + Ternario) vs. Caminho 2A (Ternario do Zero) ===
+Professor FP32 (6 blocos):    228,008 params | 890.7 KB | Acc = 100.00%
+Caminho 1B (Poda+Ternario):   115,976 params | 28.3 KB (31.5x menor)
+  Zero-shot = 100.00% -> Pos-STE (150 passos, 7930.7 ms) = 99.83%
+  Curva 1B: [(30, 100.0), (60, 100.0), (100, 99.8), (150, 99.8)]
+Caminho 2A (Zero em Ternario):115,976 params | 28.3 KB (31.5x menor)
+  Zero-shot = 12.17% -> Pos-STE (150 passos, 6764.8 ms) = 100.00%
+  Curva 2A: [(30, 100.0), (60, 100.0), (100, 100.0), (150, 100.0)]
+STATUS: PASS
+

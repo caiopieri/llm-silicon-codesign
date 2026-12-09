@@ -1,0 +1,2370 @@
+{
+  "model_id": "Qwen/Qwen2.5-3B",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "vram_total_gb": 79.28,
+  "vram_peak_gb": 43.52,
+  "orig_params": 3085938688,
+  "orig_bf16_mb": 5885.96,
+  "pruned_layers": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "kept_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "ternary_params": 2312110080,
+  "ternary_bin_mb": 551.25,
+  "non_ternary_fp16_mb": 1187.0,
+  "total_compressed_mb": 1738.25,
+  "ppl_bf16": 14.51,
+  "ppl_ternary_zeroshot": 32387974.927,
+  "ppl_ternary_distilled": 1694.332,
+  "distill_steps": 80,
+  "distill_sec": 40.09,
+  "encoding": "2bit_per_trit (00=0, 01=+1, 10=-1, LSB-first 4/byte)",
+  "layers": [
+    {
+      "name": "model.layers.0.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.028099462389945984,
+      "byte_offset": 0,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.0721378326416
+    },
+    {
+      "name": "model.layers.0.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.03962472826242447,
+      "byte_offset": 1048576,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.36029052734375
+    },
+    {
+      "name": "model.layers.0.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.013047119602560997,
+      "byte_offset": 1179648,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.393646240234375
+    },
+    {
+      "name": "model.layers.0.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.01643361896276474,
+      "byte_offset": 1310720,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.106088638305664
+    },
+    {
+      "name": "model.layers.0.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.020745517686009407,
+      "byte_offset": 2359296,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 33.30434754837391
+    },
+    {
+      "name": "model.layers.0.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.018383823335170746,
+      "byte_offset": 7995392,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 33.247947692871094
+    },
+    {
+      "name": "model.layers.0.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.01998130790889263,
+      "byte_offset": 13631488,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.803929528524712
+    },
+    {
+      "name": "model.layers.1.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.021686837077140808,
+      "byte_offset": 19267584,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 35.54236888885498
+    },
+    {
+      "name": "model.layers.1.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.031311504542827606,
+      "byte_offset": 20316160,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 37.406158447265625
+    },
+    {
+      "name": "model.layers.1.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.014284564182162285,
+      "byte_offset": 20447232,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.8348388671875
+    },
+    {
+      "name": "model.layers.1.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.017307691276073456,
+      "byte_offset": 20578304,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.584166526794434
+    },
+    {
+      "name": "model.layers.1.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.004541595466434956,
+      "byte_offset": 21626880,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 75.80052752827488
+    },
+    {
+      "name": "model.layers.1.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.0033066896721720695,
+      "byte_offset": 27262976,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 70.6279710281727
+    },
+    {
+      "name": "model.layers.1.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.004073428921401501,
+      "byte_offset": 32899072,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 62.41101553273756
+    },
+    {
+      "name": "model.layers.2.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.021265655755996704,
+      "byte_offset": 38535168,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 34.99565124511719
+    },
+    {
+      "name": "model.layers.2.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.027842378243803978,
+      "byte_offset": 39583744,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 36.64741516113281
+    },
+    {
+      "name": "model.layers.2.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.014828693121671677,
+      "byte_offset": 39714816,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.626914978027344
+    },
+    {
+      "name": "model.layers.2.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.017409078776836395,
+      "byte_offset": 39845888,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.21535682678223
+    },
+    {
+      "name": "model.layers.2.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.005663247779011726,
+      "byte_offset": 40894464,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 63.25158407521803
+    },
+    {
+      "name": "model.layers.2.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.006225015036761761,
+      "byte_offset": 46530560,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 66.01350473803144
+    },
+    {
+      "name": "model.layers.2.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.006021460983902216,
+      "byte_offset": 52166656,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 57.91307493697765
+    },
+    {
+      "name": "model.layers.3.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.02203991636633873,
+      "byte_offset": 57802752,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.67955684661865
+    },
+    {
+      "name": "model.layers.3.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.027546726167201996,
+      "byte_offset": 58851328,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 34.35707092285156
+    },
+    {
+      "name": "model.layers.3.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.013014080002903938,
+      "byte_offset": 58982400,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 31.92920684814453
+    },
+    {
+      "name": "model.layers.3.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.01736685261130333,
+      "byte_offset": 59113472,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.18739032745361
+    },
+    {
+      "name": "model.layers.3.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.009203704074025154,
+      "byte_offset": 60162048,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 61.82025643282159
+    },
+    {
+      "name": "model.layers.3.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.00995729397982359,
+      "byte_offset": 65798144,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 63.56626998546512
+    },
+    {
+      "name": "model.layers.3.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.009923281148076057,
+      "byte_offset": 71434240,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 58.2517756972202
+    },
+    {
+      "name": "model.layers.4.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.021898552775382996,
+      "byte_offset": 77070336,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 34.650468826293945
+    },
+    {
+      "name": "model.layers.4.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.026001829653978348,
+      "byte_offset": 78118912,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 35.28633117675781
+    },
+    {
+      "name": "model.layers.4.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.01708952710032463,
+      "byte_offset": 78249984,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.44495391845703
+    },
+    {
+      "name": "model.layers.4.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.018172167241573334,
+      "byte_offset": 78381056,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.36422538757324
+    },
+    {
+      "name": "model.layers.4.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.011211832985281944,
+      "byte_offset": 79429632,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 58.00818509833757
+    },
+    {
+      "name": "model.layers.4.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.01058067288249731,
+      "byte_offset": 85065728,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 57.72781815639762
+    },
+    {
+      "name": "model.layers.4.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.010783842764794827,
+      "byte_offset": 90701824,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 53.16445993822675
+    },
+    {
+      "name": "model.layers.5.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.02077784389257431,
+      "byte_offset": 96337920,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 36.60838603973389
+    },
+    {
+      "name": "model.layers.5.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.023954695090651512,
+      "byte_offset": 97386496,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 38.8702392578125
+    },
+    {
+      "name": "model.layers.5.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.01849544793367386,
+      "byte_offset": 97517568,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.49494934082031
+    },
+    {
+      "name": "model.layers.5.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.017286278307437897,
+      "byte_offset": 97648640,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.84180164337158
+    },
+    {
+      "name": "model.layers.5.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.01684724912047386,
+      "byte_offset": 98697216,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 43.94954858824264
+    },
+    {
+      "name": "model.layers.5.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.016368979588150978,
+      "byte_offset": 104333312,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 43.51476624954579
+    },
+    {
+      "name": "model.layers.5.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.01640140451490879,
+      "byte_offset": 109969408,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 42.00556555459666
+    },
+    {
+      "name": "model.layers.6.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.02169176936149597,
+      "byte_offset": 115605504,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 34.3106746673584
+    },
+    {
+      "name": "model.layers.6.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.024784419685602188,
+      "byte_offset": 116654080,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 34.827613830566406
+    },
+    {
+      "name": "model.layers.6.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.017019139602780342,
+      "byte_offset": 116785152,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.81195068359375
+    },
+    {
+      "name": "model.layers.6.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.018905512988567352,
+      "byte_offset": 116916224,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.81044960021973
+    },
+    {
+      "name": "model.layers.6.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.01986098289489746,
+      "byte_offset": 117964800,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 38.0485312883244
+    },
+    {
+      "name": "model.layers.6.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.01848517917096615,
+      "byte_offset": 123600896,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 39.901178936625634
+    },
+    {
+      "name": "model.layers.6.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.018854018300771713,
+      "byte_offset": 129236992,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 37.51690443172011
+    },
+    {
+      "name": "model.layers.7.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.020432595163583755,
+      "byte_offset": 134873088,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.835697174072266
+    },
+    {
+      "name": "model.layers.7.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.020541835576295853,
+      "byte_offset": 135921664,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.64410400390625
+    },
+    {
+      "name": "model.layers.7.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.019298311322927475,
+      "byte_offset": 136052736,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.73029327392578
+    },
+    {
+      "name": "model.layers.7.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.0191815085709095,
+      "byte_offset": 136183808,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.021522521972656
+    },
+    {
+      "name": "model.layers.7.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.019759787246584892,
+      "byte_offset": 137232384,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 37.935097273005994
+    },
+    {
+      "name": "model.layers.7.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.01785699464380741,
+      "byte_offset": 142868480,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 39.44112644639126
+    },
+    {
+      "name": "model.layers.7.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.018215423449873924,
+      "byte_offset": 148504576,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 37.18563789545104
+    },
+    {
+      "name": "model.layers.8.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.021148230880498886,
+      "byte_offset": 154140672,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.74416923522949
+    },
+    {
+      "name": "model.layers.8.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.022944366559386253,
+      "byte_offset": 155189248,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.64887237548828
+    },
+    {
+      "name": "model.layers.8.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.01954682730138302,
+      "byte_offset": 155320320,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.26776123046875
+    },
+    {
+      "name": "model.layers.8.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019634760916233063,
+      "byte_offset": 155451392,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 31.834745407104492
+    },
+    {
+      "name": "model.layers.8.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.0235739815980196,
+      "byte_offset": 156499968,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.97523161422375
+    },
+    {
+      "name": "model.layers.8.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.019814061000943184,
+      "byte_offset": 162136064,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.808450210926146
+    },
+    {
+      "name": "model.layers.8.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.019736414775252342,
+      "byte_offset": 167772160,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.211157333019166
+    },
+    {
+      "name": "model.layers.9.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.02174052782356739,
+      "byte_offset": 173408256,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.21428298950195
+    },
+    {
+      "name": "model.layers.9.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.02547697350382805,
+      "byte_offset": 174456832,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.403587341308594
+    },
+    {
+      "name": "model.layers.9.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.02022610791027546,
+      "byte_offset": 174587904,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.48176574707031
+    },
+    {
+      "name": "model.layers.9.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.01956133544445038,
+      "byte_offset": 174718976,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.36651420593262
+    },
+    {
+      "name": "model.layers.9.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.023708947002887726,
+      "byte_offset": 175767552,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.48521228169286
+    },
+    {
+      "name": "model.layers.9.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.01936475560069084,
+      "byte_offset": 181403648,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 33.16014755603879
+    },
+    {
+      "name": "model.layers.9.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.019076380878686905,
+      "byte_offset": 187039744,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.53261654875999
+    },
+    {
+      "name": "model.layers.10.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.020002111792564392,
+      "byte_offset": 192675840,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 34.04383659362793
+    },
+    {
+      "name": "model.layers.10.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.02064254693686962,
+      "byte_offset": 193724416,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 34.59587097167969
+    },
+    {
+      "name": "model.layers.10.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.02085370197892189,
+      "byte_offset": 193855488,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.652687072753906
+    },
+    {
+      "name": "model.layers.10.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019396599382162094,
+      "byte_offset": 193986560,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.84270763397217
+    },
+    {
+      "name": "model.layers.10.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02407582476735115,
+      "byte_offset": 195035136,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.974832401719205
+    },
+    {
+      "name": "model.layers.10.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.019556980580091476,
+      "byte_offset": 200671232,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.12290919104287
+    },
+    {
+      "name": "model.layers.10.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.019019003957509995,
+      "byte_offset": 206307328,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.131470081418065
+    },
+    {
+      "name": "model.layers.11.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.020715754479169846,
+      "byte_offset": 211943424,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.4864616394043
+    },
+    {
+      "name": "model.layers.11.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.021476464346051216,
+      "byte_offset": 212992000,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.75225067138672
+    },
+    {
+      "name": "model.layers.11.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.02118571288883686,
+      "byte_offset": 213123072,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.80467987060547
+    },
+    {
+      "name": "model.layers.11.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019899442791938782,
+      "byte_offset": 213254144,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.34512710571289
+    },
+    {
+      "name": "model.layers.11.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.023231666535139084,
+      "byte_offset": 214302720,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.088976128156794
+    },
+    {
+      "name": "model.layers.11.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.020167477428913116,
+      "byte_offset": 219938816,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.80120601210483
+    },
+    {
+      "name": "model.layers.11.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.019612113013863564,
+      "byte_offset": 225574912,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.031556062920146
+    },
+    {
+      "name": "model.layers.12.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.02063976414501667,
+      "byte_offset": 231211008,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.57954025268555
+    },
+    {
+      "name": "model.layers.12.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.022227777168154716,
+      "byte_offset": 232259584,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 34.828758239746094
+    },
+    {
+      "name": "model.layers.12.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.020545195788145065,
+      "byte_offset": 232390656,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.825660705566406
+    },
+    {
+      "name": "model.layers.12.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019998840987682343,
+      "byte_offset": 232521728,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.196187019348145
+    },
+    {
+      "name": "model.layers.12.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02360035851597786,
+      "byte_offset": 233570304,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.33474021734193
+    },
+    {
+      "name": "model.layers.12.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.020063156262040138,
+      "byte_offset": 239206400,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.807242992312407
+    },
+    {
+      "name": "model.layers.12.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.019422374665737152,
+      "byte_offset": 244842496,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.34475601551144
+    },
+    {
+      "name": "model.layers.13.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.021107276901602745,
+      "byte_offset": 250478592,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 35.585999488830566
+    },
+    {
+      "name": "model.layers.13.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.02550002746284008,
+      "byte_offset": 251527168,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 36.07654571533203
+    },
+    {
+      "name": "model.layers.13.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.017247825860977173,
+      "byte_offset": 251658240,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.053565979003906
+    },
+    {
+      "name": "model.layers.13.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.017977390438318253,
+      "byte_offset": 251789312,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.78651237487793
+    },
+    {
+      "name": "model.layers.13.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02165708877146244,
+      "byte_offset": 252837888,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.664542264716573
+    },
+    {
+      "name": "model.layers.13.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.021319042891263962,
+      "byte_offset": 258473984,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.62446132926054
+    },
+    {
+      "name": "model.layers.13.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.02085874043405056,
+      "byte_offset": 264110080,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.720999784247823
+    },
+    {
+      "name": "model.layers.14.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.02171752229332924,
+      "byte_offset": 269746176,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.12814235687256
+    },
+    {
+      "name": "model.layers.14.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.023582957684993744,
+      "byte_offset": 270794752,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.443260192871094
+    },
+    {
+      "name": "model.layers.14.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.020050494000315666,
+      "byte_offset": 270925824,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.581138610839844
+    },
+    {
+      "name": "model.layers.14.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019346609711647034,
+      "byte_offset": 271056896,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.771873474121094
+    },
+    {
+      "name": "model.layers.14.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.021601492539048195,
+      "byte_offset": 272105472,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.64007497388263
+    },
+    {
+      "name": "model.layers.14.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02124166488647461,
+      "byte_offset": 277741568,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.81433566780977
+    },
+    {
+      "name": "model.layers.14.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.020639950409531593,
+      "byte_offset": 283377664,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.035840943802235
+    },
+    {
+      "name": "model.layers.15.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.020735077559947968,
+      "byte_offset": 289013760,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 34.82918739318848
+    },
+    {
+      "name": "model.layers.15.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.0228869765996933,
+      "byte_offset": 290062336,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 34.53083038330078
+    },
+    {
+      "name": "model.layers.15.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.01910368539392948,
+      "byte_offset": 290193408,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.471466064453125
+    },
+    {
+      "name": "model.layers.15.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.01882004365324974,
+      "byte_offset": 290324480,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.85386562347412
+    },
+    {
+      "name": "model.layers.15.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.020921964198350906,
+      "byte_offset": 291373056,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.643965077954668
+    },
+    {
+      "name": "model.layers.15.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02152520790696144,
+      "byte_offset": 297009152,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.758405995923418
+    },
+    {
+      "name": "model.layers.15.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.020831143483519554,
+      "byte_offset": 302645248,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.03910561495049
+    },
+    {
+      "name": "model.layers.16.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.02208203636109829,
+      "byte_offset": 308281344,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.390761375427246
+    },
+    {
+      "name": "model.layers.16.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.023813270032405853,
+      "byte_offset": 309329920,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.313941955566406
+    },
+    {
+      "name": "model.layers.16.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.019833823665976524,
+      "byte_offset": 309460992,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.34233856201172
+    },
+    {
+      "name": "model.layers.16.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019327905029058456,
+      "byte_offset": 309592064,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.267903327941895
+    },
+    {
+      "name": "model.layers.16.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.021186145022511482,
+      "byte_offset": 310640640,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.94279338038245
+    },
+    {
+      "name": "model.layers.16.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.020870108157396317,
+      "byte_offset": 316276736,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.762362635412885
+    },
+    {
+      "name": "model.layers.16.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.020134566351771355,
+      "byte_offset": 321912832,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.10050893384357
+    },
+    {
+      "name": "model.layers.17.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.01946074329316616,
+      "byte_offset": 327548928,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 36.03348731994629
+    },
+    {
+      "name": "model.layers.17.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.020069580525159836,
+      "byte_offset": 328597504,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 37.36991882324219
+    },
+    {
+      "name": "model.layers.17.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.01798218861222267,
+      "byte_offset": 328728576,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 34.19952392578125
+    },
+    {
+      "name": "model.layers.17.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.018056625500321388,
+      "byte_offset": 328859648,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.84697437286377
+    },
+    {
+      "name": "model.layers.17.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.020548107102513313,
+      "byte_offset": 329908224,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.930564170659974
+    },
+    {
+      "name": "model.layers.17.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.020863767713308334,
+      "byte_offset": 335544320,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.727710990018622
+    },
+    {
+      "name": "model.layers.17.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.02004862204194069,
+      "byte_offset": 341180416,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.318048698957575
+    },
+    {
+      "name": "model.layers.18.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.020704764872789383,
+      "byte_offset": 346816512,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.37366580963135
+    },
+    {
+      "name": "model.layers.18.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.021882690489292145,
+      "byte_offset": 347865088,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.553123474121094
+    },
+    {
+      "name": "model.layers.18.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.019680287688970566,
+      "byte_offset": 347996160,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.32994079589844
+    },
+    {
+      "name": "model.layers.18.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.018512822687625885,
+      "byte_offset": 348127232,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.18982124328613
+    },
+    {
+      "name": "model.layers.18.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.020563652738928795,
+      "byte_offset": 349175808,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.27856214656386
+    },
+    {
+      "name": "model.layers.18.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02055811509490013,
+      "byte_offset": 354811904,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.864769514216935
+    },
+    {
+      "name": "model.layers.18.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.019712483510375023,
+      "byte_offset": 360448000,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.393326870230744
+    },
+    {
+      "name": "model.layers.19.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.01855238527059555,
+      "byte_offset": 366084096,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 36.588239669799805
+    },
+    {
+      "name": "model.layers.19.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.01577591523528099,
+      "byte_offset": 367132672,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 35.66093444824219
+    },
+    {
+      "name": "model.layers.19.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.020215477794408798,
+      "byte_offset": 367263744,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.737159729003906
+    },
+    {
+      "name": "model.layers.19.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019329508766531944,
+      "byte_offset": 367394816,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.41109752655029
+    },
+    {
+      "name": "model.layers.19.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02009177766740322,
+      "byte_offset": 368443392,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.39531849705896
+    },
+    {
+      "name": "model.layers.19.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02105245180428028,
+      "byte_offset": 374079488,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.968023610669512
+    },
+    {
+      "name": "model.layers.19.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.020228439942002296,
+      "byte_offset": 379715584,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.07877846651299
+    },
+    {
+      "name": "model.layers.20.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019867265596985817,
+      "byte_offset": 385351680,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 34.16931629180908
+    },
+    {
+      "name": "model.layers.20.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.01976636052131653,
+      "byte_offset": 386400256,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 34.22126770019531
+    },
+    {
+      "name": "model.layers.20.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.02247101441025734,
+      "byte_offset": 386531328,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.82623291015625
+    },
+    {
+      "name": "model.layers.20.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019709136337041855,
+      "byte_offset": 386662400,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.24410915374756
+    },
+    {
+      "name": "model.layers.20.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.019920041784644127,
+      "byte_offset": 387710976,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.67166669978651
+    },
+    {
+      "name": "model.layers.20.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.021461497992277145,
+      "byte_offset": 393347072,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.12727835012037
+    },
+    {
+      "name": "model.layers.20.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.0205751471221447,
+      "byte_offset": 398983168,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.142812152241554
+    },
+    {
+      "name": "model.layers.21.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.018341032788157463,
+      "byte_offset": 404619264,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 35.61091423034668
+    },
+    {
+      "name": "model.layers.21.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.016269851475954056,
+      "byte_offset": 405667840,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 36.45362854003906
+    },
+    {
+      "name": "model.layers.21.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.021342851221561432,
+      "byte_offset": 405798912,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.816505432128906
+    },
+    {
+      "name": "model.layers.21.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.018807347863912582,
+      "byte_offset": 405929984,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.823561668395996
+    },
+    {
+      "name": "model.layers.21.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02037658914923668,
+      "byte_offset": 406978560,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.27034724035928
+    },
+    {
+      "name": "model.layers.21.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.021513458341360092,
+      "byte_offset": 412614656,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.97731195494186
+    },
+    {
+      "name": "model.layers.21.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.02064047008752823,
+      "byte_offset": 418250752,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.15702411740325
+    },
+    {
+      "name": "model.layers.22.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019465502351522446,
+      "byte_offset": 423886848,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 34.36093330383301
+    },
+    {
+      "name": "model.layers.22.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.018198959529399872,
+      "byte_offset": 424935424,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.504295349121094
+    },
+    {
+      "name": "model.layers.22.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.02316015213727951,
+      "byte_offset": 425066496,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.25977325439453
+    },
+    {
+      "name": "model.layers.22.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019643746316432953,
+      "byte_offset": 425197568,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.405327796936035
+    },
+    {
+      "name": "model.layers.22.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02076711133122444,
+      "byte_offset": 426246144,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.150796402332396
+    },
+    {
+      "name": "model.layers.22.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02163468487560749,
+      "byte_offset": 431882240,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.76404819932095
+    },
+    {
+      "name": "model.layers.22.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.020777355879545212,
+      "byte_offset": 437518336,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.16929768407068
+    },
+    {
+      "name": "model.layers.23.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.01929958164691925,
+      "byte_offset": 443154432,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 34.1076135635376
+    },
+    {
+      "name": "model.layers.23.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.01765330508351326,
+      "byte_offset": 444203008,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 34.693145751953125
+    },
+    {
+      "name": "model.layers.23.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.02373865246772766,
+      "byte_offset": 444334080,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 31.998252868652344
+    },
+    {
+      "name": "model.layers.23.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019926242530345917,
+      "byte_offset": 444465152,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.69636631011963
+    },
+    {
+      "name": "model.layers.23.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.020773204043507576,
+      "byte_offset": 445513728,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.109513393668244
+    },
+    {
+      "name": "model.layers.23.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.021705955266952515,
+      "byte_offset": 451149824,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.67046391686728
+    },
+    {
+      "name": "model.layers.23.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.02086533233523369,
+      "byte_offset": 456785920,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.202747256256814
+    },
+    {
+      "name": "model.layers.24.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.01917795091867447,
+      "byte_offset": 462422016,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 36.031317710876465
+    },
+    {
+      "name": "model.layers.24.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.016053222119808197,
+      "byte_offset": 463470592,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.945274353027344
+    },
+    {
+      "name": "model.layers.24.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.022638831287622452,
+      "byte_offset": 463601664,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.516502380371094
+    },
+    {
+      "name": "model.layers.24.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.020395152270793915,
+      "byte_offset": 463732736,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.14623832702637
+    },
+    {
+      "name": "model.layers.24.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.020392674952745438,
+      "byte_offset": 464781312,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.534861010174424
+    },
+    {
+      "name": "model.layers.24.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.021836286410689354,
+      "byte_offset": 470417408,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.985775260038153
+    },
+    {
+      "name": "model.layers.24.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.020863760262727737,
+      "byte_offset": 476053504,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.58064181305642
+    },
+    {
+      "name": "model.layers.25.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019253794103860855,
+      "byte_offset": 481689600,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 37.37192153930664
+    },
+    {
+      "name": "model.layers.25.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.01606009155511856,
+      "byte_offset": 482738176,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 35.07194519042969
+    },
+    {
+      "name": "model.layers.25.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.020912935957312584,
+      "byte_offset": 482869248,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 34.24072265625
+    },
+    {
+      "name": "model.layers.25.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.019766809418797493,
+      "byte_offset": 483000320,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 34.31732654571533
+    },
+    {
+      "name": "model.layers.25.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.020176108926534653,
+      "byte_offset": 484048896,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.53586791282476
+    },
+    {
+      "name": "model.layers.25.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02228313311934471,
+      "byte_offset": 489684992,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.192554030307505
+    },
+    {
+      "name": "model.layers.25.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.021306529641151428,
+      "byte_offset": 495321088,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.97416775725608
+    },
+    {
+      "name": "model.layers.26.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.018804781138896942,
+      "byte_offset": 500957184,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 37.66682147979736
+    },
+    {
+      "name": "model.layers.26.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.01428277138620615,
+      "byte_offset": 502005760,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 36.197853088378906
+    },
+    {
+      "name": "model.layers.26.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.02229813113808632,
+      "byte_offset": 502136832,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 34.29985046386719
+    },
+    {
+      "name": "model.layers.26.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.02318587154150009,
+      "byte_offset": 502267904,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.64670372009277
+    },
+    {
+      "name": "model.layers.26.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.020531058311462402,
+      "byte_offset": 503316480,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.787486409032066
+    },
+    {
+      "name": "model.layers.26.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.022444922477006912,
+      "byte_offset": 508952576,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.562295070914338
+    },
+    {
+      "name": "model.layers.26.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.02173433266580105,
+      "byte_offset": 514588672,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.33981908753861
+    },
+    {
+      "name": "model.layers.27.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.016849122941493988,
+      "byte_offset": 520224768,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 37.78550624847412
+    },
+    {
+      "name": "model.layers.27.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.012793063186109066,
+      "byte_offset": 521273344,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 38.625335693359375
+    },
+    {
+      "name": "model.layers.27.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.03573053702712059,
+      "byte_offset": 521404416,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 34.66835021972656
+    },
+    {
+      "name": "model.layers.27.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.025160999968647957,
+      "byte_offset": 521535488,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.31489658355713
+    },
+    {
+      "name": "model.layers.27.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02035064995288849,
+      "byte_offset": 522584064,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.610630833825397
+    },
+    {
+      "name": "model.layers.27.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02262476645410061,
+      "byte_offset": 528220160,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.856927206349926
+    },
+    {
+      "name": "model.layers.27.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.02203056961297989,
+      "byte_offset": 533856256,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.844720175099926
+    },
+    {
+      "name": "model.layers.28.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.017460953444242477,
+      "byte_offset": 539492352,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 33.170223236083984
+    },
+    {
+      "name": "model.layers.28.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.015304453670978546,
+      "byte_offset": 540540928,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.34539031982422
+    },
+    {
+      "name": "model.layers.28.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.028679827228188515,
+      "byte_offset": 540672000,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 33.22582244873047
+    },
+    {
+      "name": "model.layers.28.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.021143417805433273,
+      "byte_offset": 540803072,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.27405548095703
+    },
+    {
+      "name": "model.layers.28.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.02048242837190628,
+      "byte_offset": 541851648,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.37931380161019
+    },
+    {
+      "name": "model.layers.28.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.022460728883743286,
+      "byte_offset": 547487744,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.35654094607331
+    },
+    {
+      "name": "model.layers.28.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.021617360413074493,
+      "byte_offset": 553123840,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.604447475699494
+    },
+    {
+      "name": "model.layers.29.self_attn.q_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.017615467309951782,
+      "byte_offset": 558759936,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.263946533203125
+    },
+    {
+      "name": "model.layers.29.self_attn.k_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.015211671590805054,
+      "byte_offset": 559808512,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.37495422363281
+    },
+    {
+      "name": "model.layers.29.self_attn.v_proj",
+      "shape": [
+        256,
+        2048
+      ],
+      "gamma": 0.027299789711833,
+      "byte_offset": 559939584,
+      "byte_length": 131072,
+      "sparsity_zero_pct": 32.70435333251953
+    },
+    {
+      "name": "model.layers.29.self_attn.o_proj",
+      "shape": [
+        2048,
+        2048
+      ],
+      "gamma": 0.021317042410373688,
+      "byte_offset": 560070656,
+      "byte_length": 1048576,
+      "sparsity_zero_pct": 32.14724063873291
+    },
+    {
+      "name": "model.layers.29.mlp.gate_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.0208420492708683,
+      "byte_offset": 561119232,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.639773346656973
+    },
+    {
+      "name": "model.layers.29.mlp.up_proj",
+      "shape": [
+        11008,
+        2048
+      ],
+      "gamma": 0.021546591073274612,
+      "byte_offset": 566755328,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 31.71263406443041
+    },
+    {
+      "name": "model.layers.29.mlp.down_proj",
+      "shape": [
+        2048,
+        11008
+      ],
+      "gamma": 0.01897737756371498,
+      "byte_offset": 572391424,
+      "byte_length": 5636096,
+      "sparsity_zero_pct": 32.83463411552962
+    }
+  ]
+}

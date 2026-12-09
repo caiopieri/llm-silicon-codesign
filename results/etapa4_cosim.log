@@ -1,0 +1,11 @@
+=== Etapa 4: Co-Simulacao Ponta a Ponta (Pesos Reais GPU -> Verilog RTL) ===
+Camada GPU origem: model.layers.0.mlp.gate_proj (gamma=0.020746)
+Recorte testado:   16x16 pesos ternarios (195/256 nao-zeros)
+Saida PyTorch/NumPy Linear (16): [200, 167, 350, 21, 212, 20, -55, -108, 23, -22, 37, 100, -20, -182, 83, 45]
+Shifts MSB Shift-Norm (4 tiles): [2, 1, 0, 0]
+Saida PyTorch/NumPy NL INT8 (16): [50, 41, 87, 5, 106, 10, 0, 0, 23, 0, 37, 100, 0, 0, 83, 45]
+--- Saida iverilog / vvp ---
+=== Co-Simulacao Etapa 4 (Pesos Reais GPU -> Verilog RTL) ===
+Checks PASS: 8/8 | FAIL: 0
+STATUS: 100% BIT-EXACT MATCH (PyTorch == Verilog RTL)
+rtl/tb_cosim_etapa4.v:119: $finish called at 306000 (1ps)

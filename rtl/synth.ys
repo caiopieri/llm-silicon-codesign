@@ -1,0 +1,18 @@
+# Sintese logica 1: FPGA Lattice ECP5 (LUT4 + Flip-Flops + Carry chains + 0 DSPs)
+read_verilog rtl/symbolic_router_pg.v
+read_verilog rtl/ternary_lut_tile_4x4.v
+read_verilog rtl/nonlinear_pipeline.v
+read_verilog rtl/ternary_npu_top.v
+hierarchy -check -top ternary_npu_top
+synth_ecp5 -top ternary_npu_top
+stat
+
+# Reinicia para sintese 2: Portas genericas (ASIC/Standard Cell)
+design -reset
+read_verilog rtl/symbolic_router_pg.v
+read_verilog rtl/ternary_lut_tile_4x4.v
+read_verilog rtl/nonlinear_pipeline.v
+read_verilog rtl/ternary_npu_top.v
+hierarchy -check -top ternary_npu_top
+synth -top ternary_npu_top
+stat

@@ -1,0 +1,137 @@
+✓ Initialized. View run at 
+https://modal.com/apps/caioap-etec/main/ap-OjVLaF2NFzB1Yr8GzPjYvQ
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/antigravity/llm-silicon-codesign/gpu_pipeline/run_gpu_validation.py
+└── ✓ Created Function run_on_gpu.
+=== Etapa 3: Diagnostico GPU CUDA ===
+GPU: NVIDIA A100-SXM4-80GB | VRAM Total: 79.28 GB
+PyTorch: 2.15.0+cu132 | CUDA: 13.2
+
+Carregando Qwen/Qwen2.5-3B em BF16...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:07<00:07,  7.02s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:10<00:00,  5.03s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:10<00:00,  5.33s/it]
+
+[1ALoading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 434/434 [00:00<00:00, 4391.80it/s]
+Parametros originais: 3,085,938,688 | Tamanho BF16: 5886.0 MB | VRAM alocada: 5.85 GB
+
+[1AGenerating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]
+[1AGenerating test split: 100%|██████████| 4358/4358 [00:00<00:00, 455171.49 examples/s]
+
+[1AGenerating train split:   0%|          | 0/36718 [00:00<?, ? examples/s]
+[1AGenerating train split: 100%|██████████| 36718/36718 [00:00<00:00, 879172.78 examples/s]
+
+[1AGenerating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 3760/3760 [00:00<00:00, 498737.64 examples/s]
+PPL Baseline BF16 (WikiText-2): 14.510
+
+Similaridade Cosseno Entrada/Saida por Camada (Top-8 mais redundantes):
+  Layer 21: cos = 0.96590
+  Layer 22: cos = 0.96357
+  Layer 23: cos = 0.96336
+  Layer 24: cos = 0.96222
+  Layer 19: cos = 0.96162
+  Layer 20: cos = 0.95836
+  Layer 25: cos = 0.95806
+  Layer 17: cos = 0.95751
+Camadas podadas (6/36 = 16.7%): [19, 20, 21, 22, 23, 24]
+PPL Ternario + Poda Zero-Shot (210 projecoes): 32387974.927
+
+[1AFetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+[1AFetching 7 files:  29%|██▊       | 2/7 [00:00<00:00, 15.71it/s]
+[1AFetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  7.02it/s]
+[1AFetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  7.36it/s]
+
+[1AFetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+[1AFetching 8 files:  25%|██▌       | 2/8 [00:00<00:00, 14.60it/s]
+[1AFetching 8 files: 100%|██████████| 8/8 [00:00<00:00,  8.49it/s]
+[1AFetching 8 files: 100%|██████████| 8/8 [00:00<00:00,  8.75it/s]
+
+[1AFetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]
+[1AFetching 21 files:   5%|▍         | 1/21 [00:00<00:02,  6.87it/s]
+[1AFetching 21 files:  48%|████▊     | 10/21 [00:00<00:00, 42.98it/s]
+[1AFetching 21 files:  86%|████████▌ | 18/21 [00:00<00:00, 50.78it/s]
+[1AFetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 49.76it/s]
+/usr/local/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  [Distill step  20/80] loss = 1399.2944
+  [Distill step  40/80] loss = 1125.0314
+  [Distill step  60/80] loss = 1202.1420
+  [Distill step  80/80] loss = 1125.8837
+PPL Ternario Pos-Destilacao (80 passos, 40.1s): 1694.332
+
+=== Resumo Exportacao Etapa 3 ===
+{
+  "model_id": "Qwen/Qwen2.5-3B",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "vram_total_gb": 79.28,
+  "vram_peak_gb": 43.52,
+  "orig_params": 3085938688,
+  "orig_bf16_mb": 5885.96,
+  "pruned_layers": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "kept_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "ternary_params": 2312110080,
+  "ternary_bin_mb": 551.25,
+  "non_ternary_fp16_mb": 1187.0,
+  "total_compressed_mb": 1738.25,
+  "ppl_bf16": 14.51,
+  "ppl_ternary_zeroshot": 32387974.927,
+  "ppl_ternary_distilled": 1694.332,
+  "distill_steps": 80,
+  "distill_sec": 40.09,
+  "encoding": "2bit_per_trit (00=0, 01=+1, 10=-1, LSB-first 4/byte)"
+}
+Total .bin gerado na GPU: 578,027,520 bytes (551.25 MB)
+Amostra salva em: results/exported_ternary/ternary_weights_sample.bin
+Manifesto salvo em: results/exported_ternary/hardware_manifest.json
+Recorte 16x16 para Etapa 4 salvo em: results/exported_ternary/cosim_sample.json
+Tamanho BF16 original:   5886.0 MB
+Pesos ternarios (.bin):  551.2 MB (2 bits/peso)
+Total comprimido (+emb): 1738.2 MB (3.39x reducao)
+Tempo total GPU:         96.4s
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/caioap-etec/main/ap-OjVLaF2NFzB1Yr8GzPjYvQ
