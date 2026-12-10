@@ -1,0 +1,21 @@
+=== Etapa 16 (PoC 19): Os 4 Casos Mais Dificeis da Programacao ===
+
+[1. Concorrencia Pesada — Explorador Deterministico estilo Loom/FoundationDB]
+  Intercalacoes exploradas: 252
+  Implementacao Ingenua:    224/252 falhas (ex: saldo=1200 != 1300)
+  Implementacao Atomico CAS:252/252 PASS (100.0%, 0 races/deadlocks)
+
+[2. Kernel / Driver `unsafe` Isolado + Z3 + Co-Simulacao RTL]
+  Codigo `unsafe` isolado:  4/66 linhas (6.1% < 10%)
+  Prova Z3 bounds DMA:      UNSAT (0 out-of-bounds possiveis)
+  Palavra DMA Rust -> RTL:  0xa5601649 | Rust=[-1, 14, -49, -6] == Verilog=[-1, 14, -49, -6] (bit-exact)
+
+[3. Kernel Numerico C (clang -O3, 256x256 x 2.000 reps) + Oraculo Exato]
+  Escalar Ingenuo:          36.63 ms (7.16 GOPS)
+  Tiled/Unrolled 4x:        31.24 ms (8.39 GOPS, 1.17x speedup) | erro max = 0
+
+[4. Regras de Negocio Ambiguas -> Contrato Formal + Replay 500 Requisicoes]
+  Implementacao Ingenua:    242/500 (48.4%)
+  Contrato + Replay:        500/500 (100.0%)
+
+STATUS: PASS

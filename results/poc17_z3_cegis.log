@@ -1,0 +1,24 @@
+=== Etapa 14 (PoC 17): Prova Matematica Formal (Z3 SMT) + CEGIS + rustc ===
+1) Testes unitarios comuns no codigo ingenuo (3 x 1.000 casos): 3.000/3.000 PASS (BATCH_OK 756415196)
+
+2) Z3 SMT encontra contra-exemplos matematicos ocultos em 79.42 ms:
+   - midpoint_u32:   SAT contra-exemplo lo=1, hi=4294967295
+   - sat_add_i32:    SAT contra-exemplo a=1238045648, b=1085751312
+   - shift_norm_u32: SAT contra-exemplo val=1
+
+3) Executando binario Rust ingenuo (`-C overflow-checks=on`) nos contra-exemplos do Z3:
+   - midpoint_u32: returncode=101 | thread 'main' (31674) panicked at /tmp/poc17_z3/naive_kernels.rs:6:5:
+   - sat_add_i32: returncode=101 | thread 'main' (31675) panicked at /tmp/poc17_z3/naive_kernels.rs:11:5:
+   - shift_norm_u32: returncode=101 | thread 'main' (31676) panicked at /tmp/poc17_z3/naive_kernels.rs:17:17:
+
+4) Pos-CEGIS — Z3 prova formal UNSAT em todo o dominio 2^32/2^64 (164.99 ms):
+   - midpoint_u32:   UNSAT (0 overflows, equivalencia matematica 100% provada)
+   - sat_add_i32:    UNSAT (0 overflows/underflows em 2^64 pares)
+   - shift_norm_u32: UNSAT (0 underflows, shift < 32, saida <= 127 em 2^32 valores)
+
+5) Execucao do binario Rust provado (`-C overflow-checks=on -D warnings`):
+   - midpoint_u32(1, 4294967295) = 2147483648 (0 panics)
+   - sat_add_i32(1238045648, 1085751312) = 2147483647 (0 panics)
+   - shift_norm_u32(1) = 1 (0 panics)
+   - Batch 3 x 1.000 casos: BATCH_OK 756415196
+STATUS: PASS

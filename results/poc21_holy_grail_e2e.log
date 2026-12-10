@@ -1,0 +1,12 @@
+=== Etapa 18 (PoC 21 — O 'Santo Graal' Unificado Ponta a Ponta) ===
+Sistema:          Edge AI Ternary Telemetry Gateway
+Spec SHA-256:     6d2ad1a58520daca | Modulos: 5/5 CERTIFIED
+Erros totais:     sintaxe=0, tipo=0, overflow/UB=0, mismatch_RTL=0
+1) packet_router:    Rust == C == Verilog (54/54) (0 IA, 339.6 ms)
+2) ring_buffer:      Z3=UNSAT + rustc overflow-checks (412.9 ms)
+3) shift_norm_opt:   E-Graph 39 -> 3 (0 mul, 0 div) | Z3=UNSAT | Rust==C=4495500 (420.61 ms)
+4) ternary_dma_core: unsafe=6.67% | Z3=UNSAT | Rust==RTL [50, -10, -20, 65, 50, 0, 0, 65] == [50, -10, -20, 65, 50, 0, 0, 65] (295.75 ms)
+5) audit_sql_store:  40/40 (100.0%) (1.17 ms)
+Tempo total E2E:  1470.55 ms
+Certificado salvo em: results/holy_grail_certificate.json
+STATUS: PASS

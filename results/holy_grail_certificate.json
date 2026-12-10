@@ -1,0 +1,52 @@
+{
+  "system": "Edge AI Ternary Telemetry Gateway",
+  "architect_spec_sha256": "6d2ad1a58520daca",
+  "modules_certified": "5/5",
+  "errors": {
+    "syntax_errors": 0,
+    "type_errors": 0,
+    "ub_or_overflow_panics": 0,
+    "rtl_bit_mismatches": 0
+  },
+  "total_pipeline_ms": 1470.55,
+  "modules": {
+    "packet_router": {
+      "status": "CERTIFIED",
+      "neural_calls": 0,
+      "cases_verified": 54,
+      "cross_target_match": "Rust == C == Verilog (54/54)",
+      "sha256": "c555dfb30e6be040",
+      "time_ms": 339.6
+    },
+    "ring_buffer": {
+      "status": "CERTIFIED",
+      "z3_proof": "UNSAT",
+      "rust_flags": "-O -C overflow-checks=on -D warnings",
+      "sha256": "4154145f935ff3f0",
+      "time_ms": 412.9
+    },
+    "shift_norm_opt": {
+      "status": "CERTIFIED",
+      "egraph_hw_cost": "39 -> 3 (0 mul, 0 div)",
+      "z3_proof": "UNSAT",
+      "cross_checksum": "4495500",
+      "sha256": "be2d6efaf163a6df",
+      "time_ms": 420.61
+    },
+    "ternary_dma_core": {
+      "status": "CERTIFIED",
+      "unsafe_pct": 6.67,
+      "z3_dma_proof": "UNSAT",
+      "dma_word_hex": "61585685",
+      "rust_equals_rtl": "[50, -10, -20, 65, 50, 0, 0, 65] == [50, -10, -20, 65, 50, 0, 0, 65]",
+      "sha256": "22a96d2ebdf33b24",
+      "time_ms": 295.75
+    },
+    "audit_sql_store": {
+      "status": "CERTIFIED",
+      "sqlite_queries_passed": "40/40 (100.0%)",
+      "sha256": "9b111c6142355da4",
+      "time_ms": 1.17
+    }
+  }
+}

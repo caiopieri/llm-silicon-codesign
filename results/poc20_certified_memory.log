@@ -1,0 +1,9 @@
+=== Etapa 17 (PoC 20): Memoria Certificada de Blocos Provados (Proof-Carrying Cache) ===
+Fluxo de tarefas:           100 sinteses (20 familias x 5 variacoes c/ parafrase)
+Modo A (Cold, sem memoria): 20008.2 ms | Z3=100 | rustc=100
+Modo B (Certified Memory):  4382.4 ms | Z3=20 | rustc=20
+Cache Hit Rate (kNN):       80/100 (80.0%)
+Reducao de compilacoes:     100 -> 20 (5.0x menos chamadas)
+Speedup fim-a-fim real:     4.57x
+Corretude & Equivalencia:   100/100 (100.0% identico ao Cold)
+STATUS: PASS

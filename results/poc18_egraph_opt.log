@@ -1,0 +1,11 @@
+=== Etapa 15 (PoC 18): Otimizacao Provada por E-Graphs + Z3 + Benchmark ===
+AST Original:   ((((((a * 8) + (b * 8)) / 4) + (c * 1)) + (d * 0)) + ((e * 4) / 2))
+  Custo HW = 64 | ops: mul=5, div=2, add=4, shift=0
+AST E-Graph:    ((((a + b) << 1) + c) + (e << 1)) (saturacao em 4 iters, 0.487 ms)
+  Custo HW = 5  | ops: mul=0, div=0, add=3, shift=2 (12.80x menor custo HW)
+Prova Z3 (BitVec 64): UNSAT (41.01 ms) -> Equivalencia matematica 100% provada
+
+[Benchmark Nativo: 50,000,000 iteracoes]
+  Rust (rustc -O):  Ingenuo = 699.72 ms -> E-Graph = 115.22 ms (6.07x speedup) | checksum=11465906132288
+  C    (clang -O2): Ingenuo = 592.59 ms -> E-Graph = 96.71 ms (6.13x speedup) | checksum=11465906132288
+STATUS: PASS

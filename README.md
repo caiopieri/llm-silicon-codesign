@@ -307,6 +307,95 @@ Implementamos em Verilog um anel de 4 nós ([`rtl/swarm_ring_noc_top.v`](rtl/swa
 
 ---
 
+## Etapa 13 (PoC 16): Blueprint IR Agnóstico -> Enxame Multi-Linguagem (`Rust` + `C` + `Verilog`) com *Typed Holes*
+
+A partir de um **Blueprint IR formal único** (`ternary_tile4x4_sat_quant v1.0.0`), o esqueleto determinístico (`29/31` linhas = `93.5%` do código-fonte) é gerado direto do IR e apenas **2 *Typed Holes*** são preenchidos pelo micro-agente neural ([`pocs/poc16_blueprint_ir_multilang_swarm.py`](pocs/poc16_blueprint_ir_multilang_swarm.py)):
+
+- **Como rodar:** `python3 pocs/poc16_blueprint_ir_multilang_swarm.py`
+- **Status:** `PASS` ([`results/poc16_blueprint_multilang.log`](results/poc16_blueprint_multilang.log))
+- **Resultados reais:**
+  - **Ablation (50 tentativas reais com `rustc`):**
+    - Modo A (amostragem livre sem máscara AST): **9/50 (18.0%)** (`Sintaxe=0 | Tipo=25 | Lógica=16`).
+    - **Modo B (*Typed-Hole* com máscara AST + verificador):** **50/50 (100.0%)** (`Sintaxe=0 | Tipo=0 | Lógica=0`).
+  - **Execução Cruzada Bit-Exata (128 vetores = 512 saídas lineares + 512 INT8):**
+    - Rust (`rustc -O -D warnings`): **Match=True (128/128)** em `227.8 ms`.
+    - C (`clang -O3 -Wall -Wextra -Werror -fsanitize=undefined -fsanitize-trap=undefined`): **Match=True (128/128)** em `349.0 ms`.
+    - Verilog (`iverilog` + `rtl/ternary_lut_tile_4x4.v`): **Match=True (128/128)** em `40.5 ms`.
+
+---
+
+## Etapa 14 (PoC 17): Prova Matemática Formal (`Z3 SMT`) + Reparo CEGIS + `rustc`
+
+Aplicamos o solver **Z3 SMT (`5.5.0`)** sobre todo o domínio $2^{32}/2^{64}$ em 3 kernels críticos (`midpoint_u32`, `sat_add_i32`, `shift_norm_u32`) que passaram **100% em testes unitários comuns** ([`pocs/poc17_z3_formal_proof_cegis.py`](pocs/poc17_z3_formal_proof_cegis.py)):
+
+- **Como rodar:** `python3 pocs/poc17_z3_formal_proof_cegis.py`
+- **Status:** `PASS` ([`results/poc17_z3_cegis.log`](results/poc17_z3_cegis.log))
+- **Resultados reais:**
+  - **Testes unitários comuns (3 x 1.000 casos):** `3.000/3.000 PASS` no código ingênuo (`BATCH_OK 756415196`).
+  - **Z3 SMT descobre contra-exemplos ocultos em `79.42 ms`:** `lo=1, hi=4294967295` (`midpoint_u32`), `a=1238045648, b=1085751312` (`sat_add_i32`), `val=1` (`shift_norm_u32`).
+  - **Execução real no `rustc -C overflow-checks=on`:** os 3 contra-exemplos causam **panic real (`returncode=101`)** no código ingênuo.
+  - **Pós-CEGIS (`UNSAT` em `164.99 ms`):** os 3 kernels reparados obtêm **prova matemática `UNSAT`** em todo o espaço $2^{32}/2^{64}$ e executam os contra-exemplos + 3.000 testes com **0 panics**.
+
+---
+
+## Etapa 15 (PoC 18): Otimização Provada por *E-Graphs* (*Equality Saturation*) + Z3 + Benchmark (`Rust` & `C`)
+
+O agente gera a expressão simples legível, o motor **E-Graph** aplica saturação por igualdade e extrai a forma ótima sem multiplicações nem divisões, e o **Z3** prova equivalência formal antes do benchmark nativo ([`pocs/poc18_egraph_equality_saturation.py`](pocs/poc18_egraph_equality_saturation.py)):
+
+- **Como rodar:** `python3 pocs/poc18_egraph_equality_saturation.py`
+- **Status:** `PASS` ([`results/poc18_egraph_opt.log`](results/poc18_egraph_opt.log))
+- **Resultados reais:**
+  - **AST Original:** `((((((a * 8) + (b * 8)) / 4) + (c * 1)) + (d * 0)) + ((e * 4) / 2))` — Custo HW = **64** (`mul=5, div=2, add=4, shift=0`).
+  - **AST E-Graph (`4` iterações em `0.487 ms`):** `((((a + b) << 1) + c) + (e << 1))` — Custo HW = **5** (`mul=0, div=0, add=3, shift=2` -> **12.80x menor custo HW**).
+  - **Prova Z3 (`BitVec 64`):** `UNSAT` em `41.01 ms` (100% equivalente).
+  - **Benchmark Nativo (50.000.000 iterações, mesmo checksum `11465906132288`):**
+    - Rust (`rustc -O`): `699.72 ms -> 115.22 ms` (**6.07x speedup**).
+    - C (`clang -O2`): `592.59 ms -> 96.71 ms` (**6.13x speedup**).
+
+---
+
+## Etapa 16 (PoC 19): Os 4 Casos Mais Difíceis da Programação (Soluções Certeiras)
+
+Validamos os 4 gargalos clássicos da engenharia de software com verificadores dedicados em um único script ([`pocs/poc19_four_hard_problems.py`](pocs/poc19_four_hard_problems.py)):
+
+- **Como rodar:** `python3 pocs/poc19_four_hard_problems.py`
+- **Status:** `PASS` ([`results/poc19_four_hard_problems.log`](results/poc19_four_hard_problems.log))
+- **Resultados reais:**
+  1. **Concorrência Pesada (Simulação Determinística estilo Loom/FoundationDB):** em todas as **252 intercalações possíveis**, a versão ingênua falhou em **224/252** (`saldo=1200 != 1300`), enquanto a versão Atômico CAS obteve **252/252 PASS (100.0%, 0 races/deadlocks)**.
+  2. **Kernel/Driver `unsafe` Isolado + Z3 + RTL:** apenas **4/66 linhas (`6.1% < 10%`)** em `unsafe`, bounds DMA provados `UNSAT` no Z3, palavra DMA `0xa5601649` com match bit-exato `Rust=[-1, 14, -49, -6] == Verilog=[-1, 14, -49, -6]` em `ternary_lut_tile_4x4.v`.
+  3. **Kernel Numérico C (`clang -O3`, `256x256 x 2.000`):** escalar ingênuo `36.63 ms` (`7.16 GOPS`) -> Tiled/Unrolled 4x `31.24 ms` (`8.39 GOPS`, **1.17x speedup**, `erro max = 0`).
+  4. **Regras de Negócio Ambíguas -> Contrato Formal + Replay 500 Requisições:** implementação ingênua acertou `242/500 (48.4%)` vs. Contrato + Replay **`500/500 (100.0%)`**.
+
+---
+
+## Etapa 17 (PoC 20): Memória Certificada de Blocos Provados (*Proof-Carrying Cache*)
+
+Fluxo de **100 tarefas de síntese Rust** (20 famílias x 5 variações com paráfrase e mutação de parâmetros) comparando execução fria vs. `CertifiedBlockStore` (kNN + validação de pré-condições sem rechamar Z3/`rustc`) ([`pocs/poc20_certified_code_memory.py`](pocs/poc20_certified_code_memory.py)):
+
+- **Como rodar:** `python3 pocs/poc20_certified_code_memory.py`
+- **Status:** `PASS` ([`results/poc20_certified_memory.log`](results/poc20_certified_memory.log))
+- **Resultados reais:**
+  - **Modo A (Cold, sem memória):** `20.008,2 ms` (`Z3=100`, `rustc=100`).
+  - **Modo B (Certified Memory):** `4.382,4 ms` (`Z3=20`, `rustc=20`).
+  - **Cache Hit Rate (kNN):** **`80/100 (80.0%)`** | **Redução de compilações:** `100 -> 20` (**5.0x menos chamadas**) | **Speedup fim-a-fim real:** **`4.57x`** | **Equivalência funcional:** `100/100 (100.0%)`.
+
+---
+
+## Etapa 18 (PoC 21 — O "Santo Graal" Unificado Ponta a Ponta)
+
+O orquestrador [`HolyGrailPipeline`](pocs/poc21_holy_grail_e2e.py) recebe **uma única Especificação de Arquiteto** para um *Edge AI Ternary Telemetry Gateway* de 5 módulos e executa todo o funil determinístico + formal + E-Graph + co-simulação RTL + enxame SQL, emitindo certificado criptográfico em [`results/holy_grail_certificate.json`](results/holy_grail_certificate.json):
+
+- **Como rodar:** `python3 pocs/poc21_holy_grail_e2e.py`
+- **Status:** `PASS` (`5/5 CERTIFIED` em `1.470,55 ms`, `sintaxe=0`, `tipo=0`, `overflow/UB=0`, `mismatch_RTL=0`) — log em [`results/poc21_holy_grail_e2e.log`](results/poc21_holy_grail_e2e.log)
+- **Módulos certificados no certificado (`Spec SHA-256: 6d2ad1a58520daca`):**
+  1. `packet_router`: compilação determinística (**0 IA**) -> **`Rust == C == Verilog (54/54)`** (`339.6 ms`).
+  2. `ring_buffer`: Typed-Hole + Z3 (`UNSAT`) + `rustc -O -C overflow-checks=on -D warnings` (`412.9 ms`).
+  3. `shift_norm_opt`: E-Graph (`39 -> 3`, 0 mul, 0 div) + Z3 (`UNSAT`) + **`Rust == C = 4495500`** (`420.61 ms`).
+  4. `ternary_dma_core`: `unsafe` isolado (**`6.67% < 10%`**) + Z3 (`UNSAT`) + co-simulação `ternary_npu_top.v`: **`Rust == RTL [50, -10, -20, 65, 50, 0, 0, 65]`** (`295.75 ms`).
+  5. `audit_sql_store`: Enxame SQL + `sqlite3` -> **`40/40 (100.0%)`** (`1.17 ms`).
+
+---
+
 ## Conclusões Práticas e Próximos Passos para FPGA / ASIC
 
 1. **Validação ponta a ponta comprovada:** É possível sair de um modelo open-weight real (`Qwen/Qwen2.5-3B` em GPU CUDA), comprimir projeções lineares para `{-1, 0, +1}` empacotadas em `2 bits/peso`, e executar o recorte real diretamente em RTL Verilog sem nenhum multiplicador ou divisor com **match 100% bit a bit**.

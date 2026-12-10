@@ -1,0 +1,13 @@
+=== Etapa 13 (PoC 16): Blueprint IR Agnostico -> Enxame Multi-Linguagem ===
+Blueprint IR:              ternary_tile4x4_sat_quant v1.0.0 (7 secoes)
+Esqueleto deterministico:  29/31 linhas (93.5%) | Typed Holes: 2
+
+[Ablation em 50 tentativas de sintese Rust]
+  Modo A (Livre s/ mascara):   PASS=9/50 (18.0%) | Sintaxe=0 | Tipo=25 | Logica=16
+  Modo B (Typed-Hole + Gate):  PASS=50/50 (100.0%) | Sintaxe=0 | Tipo=0 | Logica=0
+
+[Execucao Cruzada Bit-Exata em 128 vetores = 512 saidas lineares + 512 INT8]
+  Rust (rustc -O -D warnings):              Match=True (128/128) | Tempo=227.8 ms
+  C    (clang -O3 -Wall -Wextra -Werror -fsanitize=undefined -fsanitize-trap=undefined): Match=True (128/128) | Tempo=349.0 ms
+  Verilog (iverilog + ternary_lut_tile_4x4): Match=True (128/128) | Tempo=40.5 ms
+STATUS: PASS
