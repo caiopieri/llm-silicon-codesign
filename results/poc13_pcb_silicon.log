@@ -1,0 +1,22 @@
+=== [1. Cardapio de Silicio: Embarcado Barato -> Chip Grande] ===
+Opcao de Silicio                   | No      | Modelo-Alvo          | Chip($) | Pwr(W) | tok/s(B=1) |  NRE(k$)
+--------------------------------------------------------------------------------------------------------------
+FPGA Lattice ECP5 (Prototipo)      | 40nm    | Roteador + Micro-MLP |    25.0 |    2.5 |     2560.0 |        0
+Chip Pequeno 22nm FDSOI (Enxame)   | 22nm    | BitNet 2B (1.58b)    |    18.0 |   12.0 |      217.6 |     1500
+Structured eASIC (Medio)           | 12nm    | BitNet 2B / 7B-MoE   |    45.0 |   30.0 |      481.9 |      600
+Chip Grande Wide-LPDDR5X           | 12nm    | MoE 35B-A3B (1.58b)  |   180.0 |   85.0 |      914.3 |     8000
+Chiplet 3D-CiM (Hybrid Bond)       | 7nm+3D  | MoE 35B-A3B (1.58b)  |   450.0 |  120.0 |     9142.9 |    25000
+
+=== [2. PCB Memory-Down (LPDDR5X HDI <12mm) vs. SO-DIMM (~65mm)] ===
+SO-DIMM DDR5 (conector):       11.5 pJ/bit -> 92.0 W so no barramento PHY (1 TB/s)
+LPDDR5X Soldada HDI (<12mm):    4.2 pJ/bit -> 33.6 W so no barramento PHY (2.74x menos energia I/O)
+
+=== [3. PDN sob Power Gating Rapido MoE (I_step=20A em 2ns, V_core=750mV)] ===
+PCB Padrao (decap lateral):     L=28.0 pH -> Droop = 304.0 mV (40.5% de Vdd -> RISCO DE RESET)
+PCB HDI + Backside Decap:       L= 4.5 pH -> Droop = 53.0 mV (7.1% de Vdd -> ESTAVEL)
+
+=== [4. Interconexao na PCB para Enxame de 8 Chips Pequenos] ===
+PCIe Gen4 Switch:     ~150 ns/hop | +US$ 45 BOM | +12.0 W
+Ring/Mesh LVDS Direto: ~12 ns/hop | +US$  0 BOM |  +1.5 W (12.5x menor latencia, 8x menos energia)
+
+STATUS: PASS

@@ -1,0 +1,29 @@
+=== Etapa 12 (PoC 15): Enxame 4-Nos em Hardware RTL (Ring NoC) ===
+[1. Simulacao RTL (iverilog/vvp)]
+=== PoC 15 Swarm Ring NoC RTL ===
+PASS: 4/4 | FAIL: 0
+STATUS: 100% PASS
+rtl/tb_swarm_ring_noc.v:93: $finish called at 126000 (1ps)
+
+[2. Sintese Logica ECP5 (Yosys)]
+=== swarm_ring_noc_top ===
+
+   Number of wires:               1219
+   Number of wire bits:           5705
+   Number of public wires:        1219
+   Number of public wire bits:    5705
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2224
+     CCU2C                         312
+     L6MUX21                        36
+     LUT4                         1597
+     PFUMX                          80
+     TRELLIS_FF                    199
+
+End of script. Logfile hash: b328372682, CPU: user 4.10s system 0.05s, MEM: 47.33 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 27% 1x abc (1 sec), 15% 16x opt_expr (0 sec), ...
+
+STATUS: PASS

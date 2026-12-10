@@ -1,0 +1,10 @@
+=== Etapa 11 (PoC 14): Enxame de Chips Pequenos para SQL Real (sqlite3) ===
+Chip 2 (Gerador compacto):      10,060 parametros
+Queries de teste (sqlite3):     200 (4 tabelas relacionais)
+Chip Unico (pass@1, s/ enxame): 77.50%
+Enxame (Best-of-4  + Router):   94.50% (media 1.22 candidatos/query)
+Enxame (Best-of-8  + Router):   100.00% (media 1.27 candidatos/query)
+Enxame (Best-of-16 + sqlite3):  100.00% (media 1.27 candidatos/query)
+Ganho Enxame vs Chip Unico:     +22.50 pp
+Tempo total (200 queries):      102.7 ms
+STATUS: PASS

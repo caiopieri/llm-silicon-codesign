@@ -263,6 +263,50 @@ Implementamos um módulo `Titans/TTT` ([`pocs/poc12_titans_ttt_memory.py`](pocs/
 
 ---
 
+## Etapa 10 (PoC 13): Simulador Físico de Cardápio de Silício, PDN e Melhorias de PCB
+
+Modelamos fisicamente as opções de silício (do embarcado barato ao chiplet 3D-CiM) e os ganhos de engenharia de PCB ([`pocs/poc13_pcb_silicon_menu_sim.py`](pocs/poc13_pcb_silicon_menu_sim.py)):
+
+- **Como rodar:** `python3 pocs/poc13_pcb_silicon_menu_sim.py`
+- **Status:** `PASS` ([`results/poc13_pcb_silicon.log`](results/poc13_pcb_silicon.log))
+- **Resultados reais:**
+  - **Cardápio de Silício (`batch=1`):**
+    - FPGA Lattice ECP5 (`40nm`, US\$ 25 BOM, 2.5W): **2.560,0 tok/s** em roteador/micro-MLP (`NRE = \$0`).
+    - Chip Pequeno `22nm FDSOI` (US\$ 18 BOM, 12W, `BitNet 2B`): **217,6 tok/s**.
+    - Structured eASIC `12nm` (US\$ 45 BOM, 30W): **481,9 tok/s** (`NRE = \$600k`).
+    - Chip Grande Wide-LPDDR5X `12nm` (US\$ 180 BOM, 85W, `MoE 35B-A3B`): **914,3 tok/s**.
+    - Chiplet `3D-CiM` (US\$ 450 BOM, 120W, `MoE 35B-A3B`): **9.142,9 tok/s**.
+  - **PCB Memory-Down (`LPDDR5X HDI <12mm`) vs. SO-DIMM (`~65mm`):** `4.2 pJ/bit` (`33.6 W` no PHY a 1 TB/s) vs. `11.5 pJ/bit` (`92.0 W`) — **2.74x menos energia de I/O**.
+  - **PDN sob *Power Gating* Rápido (`20A` em `2ns`, `Vdd = 750 mV`):** PCB padrão (`L=28 pH`) sofre droop de **304.0 mV (40.5% de $V_{dd}$, risco de reset)** vs. **PCB HDI + Backside Decap (`L=4.5 pH`)** com droop de **53.0 mV (7.1%, estável)**.
+  - **Interconexão Enxame (8 chips na PCB):** `Ring/Mesh LVDS` direto (**~12 ns/hop, +1.5 W, +\$0 BOM**) vs. `PCIe Gen4 Switch` (~150 ns/hop, +12 W, +\$45 BOM).
+
+---
+
+## Etapa 11 (PoC 14 — Dedicada ao Enxame): Enxame de Chips Pequenos para SQL Real (`sqlite3`) a 100%
+
+Demonstramos um **Enxame de 4 Chips Pequenos Especializados** (Chip 0 Roteador Simbólico + Chip 1 Memória/Schema + Chip 2 Gerador Compacto de `10.060` params + Chip 3 Verificador Determinístico executando em `sqlite3` real) avaliado em **200 queries** com paráfrases e ruído sobre 4 tabelas relacionais ([`pocs/poc14_swarm_sql_99pct.py`](pocs/poc14_swarm_sql_99pct.py)):
+
+- **Como rodar:** `python3 pocs/poc14_swarm_sql_99pct.py`
+- **Status:** `PASS` ([`results/poc14_swarm_sql.log`](results/poc14_swarm_sql.log))
+- **Resultados reais:**
+  - Chip Único Pequeno (`pass@1`, sem enxame): **77.50%**
+  - Enxame (`Best-of-4 + Roteador`): **94.50%** (média `1.22` candidatos/query)
+  - **Enxame (`Best-of-8` e `Best-of-16 + Verificador sqlite3`): `100.00%` (média de apenas `1.27` candidatos/query, `102.7 ms` totais para 200 queries, `+22.50 pp`)**.
+
+---
+
+## Etapa 12 (PoC 15): Enxame de 4 Nós em Hardware RTL (`Ring NoC`)
+
+Implementamos em Verilog um anel de 4 nós ([`rtl/swarm_ring_noc_top.v`](rtl/swarm_ring_noc_top.v)): Nó 0 Roteador Simbólico (com *power gating* `spec_pwr_en[1:0]`), Nós 1 e 2 Especialistas Ternários LUT 4x4, e Nó 3 Verificador Determinístico (`commit_valid` / `retry_req`):
+
+- **Como rodar:** `python3 pocs/poc15_swarm_rtl_noc.py`
+- **Status:** `PASS` ([`results/poc15_swarm_rtl.log`](results/poc15_swarm_rtl.log))
+- **Resultados reais:**
+  - Simulação `iverilog` ([`rtl/tb_swarm_ring_noc.v`](rtl/tb_swarm_ring_noc.v)): **PASS: 4/4 | FAIL: 0 (`100% PASS`)**
+  - Síntese `yosys` (`synth_ecp5`): **1.597 LUT4**, **199 Flip-Flops**, **312 CCU2C**, **0 DSPs/multiplicadores** (2.224 células).
+
+---
+
 ## Conclusões Práticas e Próximos Passos para FPGA / ASIC
 
 1. **Validação ponta a ponta comprovada:** É possível sair de um modelo open-weight real (`Qwen/Qwen2.5-3B` em GPU CUDA), comprimir projeções lineares para `{-1, 0, +1}` empacotadas em `2 bits/peso`, e executar o recorte real diretamente em RTL Verilog sem nenhum multiplicador ou divisor com **match 100% bit a bit**.
